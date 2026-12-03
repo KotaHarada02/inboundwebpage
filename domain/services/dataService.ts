@@ -6,6 +6,7 @@ import softDrink from '@/infrastructure/data/menu/soft-drink.json';
 import dessert from '@/infrastructure/data/menu/dessert.json';
 import ippin from '@/infrastructure/data/menu/ippin.json';
 import kaedama from '@/infrastructure/data/menu/kaedama.json';
+import rice from '@/infrastructure/data/menu/rice.json';
 import lunchSpecial from '@/infrastructure/data/menu/lunch-special.json';
 import sunsetSpecial from '@/infrastructure/data/menu/sunset-special.json';
 import dinnerSpecial from '@/infrastructure/data/menu/dinner-special.json';
@@ -26,6 +27,7 @@ const menuData: MenuItem[] = [
   ...(dessert as MenuItem[]),
   ...(ippin as MenuItem[]),
   ...(kaedama as MenuItem[]),
+  ...(rice as MenuItem[]),
   ...(lunchSpecial as MenuItem[]),
   ...(sunsetSpecial as MenuItem[]),
   ...(dinnerSpecial as MenuItem[]),

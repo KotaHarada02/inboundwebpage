@@ -4,6 +4,7 @@ import type { MenuItem, MenuCategory } from '@/domain/types';
 const SECTION_LABELS: Record<MenuCategory, string> = {
   Ramen: 'Ramen',
   Kaedama: 'Refill Noodles (Kaedama)',
+  Rice: 'Rice',
   Beer: 'Craft Beer',
   JapaneseSake: 'Japanese Sake',
   Wine: 'Wine',

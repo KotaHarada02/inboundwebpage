@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import type { MenuCategory, TimeSlot } from '@/domain/types';
+import type { TimeSlot } from '@/domain/types';
 import { Button } from '@/components/ui/Button';
 
 export const TIME_LABELS: Record<TimeSlot, string> = {
@@ -14,19 +14,17 @@ export const TIME_LABELS: Record<TimeSlot, string> = {
 export interface MenuFilterBarProps {
   activeTime: TimeSlot;
   onSelectTime: (slot: TimeSlot) => void;
-  categories: MenuCategory[];
-  categoryLabels: Record<MenuCategory, { en: string; ja: string; description: string }>;
-  activeCategory: string | null;
-  onSelectCategory: (category: MenuCategory) => void;
+  sections: { id: string; label: string }[];
+  activeSection: string | null;
+  onSelectSection: (id: string) => void;
 }
 
 export function MenuFilterBar({
   activeTime,
   onSelectTime,
-  categories,
-  categoryLabels,
-  activeCategory,
-  onSelectCategory,
+  sections,
+  activeSection,
+  onSelectSection,
 }: MenuFilterBarProps) {
   return (
     <>
@@ -56,24 +54,24 @@ export function MenuFilterBar({
 
       {/* Sticky Category Bar */}
       <nav
-        aria-label="Menu categories"
+        aria-label="Menu sections"
         className="sticky top-[56px] z-20 bg-background/95 backdrop-blur-md border-b border-kasshoku/10 shadow-[0_4px_16px_-8px_rgba(91,58,41,0.15)] py-2.5"
       >
         <div className="max-w-4xl mx-auto px-4">
           <div className="flex justify-start overflow-x-auto no-scrollbar gap-1">
-            {categories.map((cat) => (
+            {sections.map((sec) => (
               <button
-                key={cat}
+                key={sec.id}
                 type="button"
-                onClick={() => onSelectCategory(cat)}
+                onClick={() => onSelectSection(sec.id)}
                 className={`relative px-3 py-1.5 text-sm font-light rounded-sm transition-all duration-200 whitespace-nowrap ${
-                  activeCategory === cat
+                  activeSection === sec.id
                     ? 'text-shibu-aka'
                     : 'text-foreground-soft hover:text-shibu-aka'
                 }`}
               >
-                {categoryLabels[cat].en}
-                {activeCategory === cat && (
+                {sec.label}
+                {activeSection === sec.id && (
                   <motion.div
                     layoutId="activeCategory"
                     className="absolute bottom-0 left-0 w-full h-0.5 bg-shibu-aka"
