@@ -9,7 +9,7 @@ import { DecorativeBackground } from '@/components/ui/DecorativeBackground';
 import { ImageLightbox } from '@/components/ui/ImageLightbox';
 import { MenuRail } from '@/components/menu/MenuRail';
 import { MenuList } from '@/components/menu/MenuList';
-import { MenuFilterBar, TIME_LABELS } from '@/components/menu/MenuFilterBar';
+import { MenuFilterBar, TIME_SLOTS, getOpenTimeSlot } from '@/components/menu/MenuFilterBar';
 import { MenuJsonLd } from '@/components/seo/MenuJsonLd';
 
 type SectionLayout = 'rail' | 'list' | 'tabs';
@@ -83,15 +83,9 @@ const SPECIALS_LABEL: Record<TimeSlot, string> = {
   Midnight: 'Late Night Only',
 };
 
+/** 営業中ならその時間帯、時間外なら Dinner を初期表示にする */
 function getDefaultTimeSlot(): TimeSlot {
-  const now = new Date();
-  const day = now.getDay();
-  const time = now.getHours() * 60 + now.getMinutes();
-  if ([3, 4, 5, 6].includes(day) && time >= 1320 && time < 1410) return 'Midnight';
-  if (time >= 1050 && time < 1320) return 'Dinner';
-  if (time >= 870 && time < 1050) return 'Sunset';
-  if (time >= 690 && time < 870) return 'Lunch';
-  return 'Dinner';
+  return getOpenTimeSlot() ?? 'Dinner';
 }
 
 export default function MenuClient({
@@ -105,8 +99,11 @@ export default function MenuClient({
   const [activeTime, setActiveTime] = useState<TimeSlot>(getDefaultTimeSlot());
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
+  // 事前描画した HTML とのずれを避けるため、現在時刻に依存する値はマウント後に決める
+  const [openSlot, setOpenSlot] = useState<TimeSlot | null>(null);
   useEffect(() => {
     setActiveTime(getDefaultTimeSlot());
+    setOpenSlot(getOpenTimeSlot());
   }, []);
 
   // Fetch menu from API (which tries DB for latest edits/sortOrder, falls back to JSON files)
@@ -237,7 +234,7 @@ export default function MenuClient({
           onClose={() => setSelectedImage(null)}
         />
 
-        <header className="relative z-10 pt-24 pb-16 px-4 text-center">
+        <header className="relative z-10 pt-16 md:pt-24 pb-10 px-4 text-center">
           <div className="max-w-2xl mx-auto">
             <motion.div
               initial={{ opacity: 0, y: -10 }}
@@ -276,6 +273,7 @@ export default function MenuClient({
         <MenuFilterBar
           activeTime={activeTime}
           onSelectTime={setActiveTime}
+          openSlot={openSlot}
           sections={navSections}
           activeSection={activeSection}
           onSelectSection={scrollToSection}
@@ -292,7 +290,7 @@ export default function MenuClient({
                   {SPECIALS_LABEL[activeTime]}
                 </h2>
                 <span className="text-[11px] text-kohaku tracking-wider whitespace-nowrap">
-                  {TIME_LABELS[activeTime].split(' ')[0]}
+                  {TIME_SLOTS[activeTime].hours}
                 </span>
               </div>
               <MenuList items={specials} />
