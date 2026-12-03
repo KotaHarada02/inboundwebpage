@@ -1,0 +1,61 @@
+[
+  {
+    "id": "shiro-gohan",
+    "name": "Steamed White Rice",
+    "dietary": ["vegan", "vegetarian", "gluten-free"],
+    "category": "Rice",
+    "imageUrl": "/images/menu/shiro-gohan.jpg",
+    "priceYen": {
+      "small": 170,
+      "medium": 280,
+      "large": 410
+    },
+    "allergies": [],
+    "availableAt": ["Lunch", "Sunset", "Dinner", "Midnight"],
+    "description": "Freshly cooked Japanese short-grain rice. Simple, comforting, and the perfect accompaniment to any dish.",
+    "ingredients": ["Japanese short-grain rice"]
+  },
+  {
+    "id": "niku-miso-gohan",
+    "name": "Meat Miso Rice",
+    "dietary": ["pork"],
+    "category": "Rice",
+    "imageUrl": "/images/menu/niku-miso-gohan.jpg",
+    "priceYen": {
+      "small": 360,
+      "medium": 540,
+      "large": 750
+    },
+    "allergies": ["soy", "wheat"],
+    "availableAt": ["Lunch", "Sunset", "Dinner", "Midnight"],
+    "description": "Steamed Japanese rice topped with our house-made meat miso—savory minced pork simmered with fermented miso and aromatics. A satisfying side that pairs perfectly with any ramen or as a light meal on its own.",
+    "ingredients": ["rice", "minced pork", "miso", "scallions"]
+  },
+  {
+    "id": "shime-gohan",
+    "name": "Shime Rice (Finishing Rice)",
+    "dietary": [],
+    "category": "Rice",
+    "imageUrl": "/images/menu/shime-gohan.jpg",
+    "priceYen": {
+      "normal": 250,
+      "cheese": 430
+    },
+    "allergies": ["dairy"],
+    "availableAt": ["Lunch", "Sunset", "Dinner", "Midnight"],
+    "description": "A small bowl of rice to drop into the last of your ramen soup, turning it into a rich, savory porridge. Choose the cheese version for an extra creamy finish.",
+    "ingredients": ["rice", "cheese (cheese version)"]
+  },
+  {
+    "id": "tkg",
+    "name": "TKG (Raw Egg over Rice)",
+    "dietary": [],
+    "category": "Rice",
+    "imageUrl": "/images/menu/tkg.jpg",
+    "priceYen": 360,
+    "allergies": ["egg", "soy", "wheat"],
+    "availableAt": ["Lunch", "Sunset", "Dinner", "Midnight"],
+    "description": "Tamago kake gohan: a Japanese comfort classic of hot steamed rice topped with a fresh raw egg and a drizzle of soy sauce. Mix it all together for a silky, savory bowl.",
+    "ingredients": ["rice", "raw egg", "soy sauce"]
+  }
+]

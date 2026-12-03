@@ -6,11 +6,12 @@
     "category": "Ramen",
     "imageUrl": "/images/menu/white-miso.jpg",
     "priceYen": {
-      "normal": 1080,
-      "+egg": 1240,
-      "kake": 700,
-      "kids": 500,
-      "special": 1680
+      "normal": 1120,
+      "+egg": 1290,
+      "kake": 750,
+      "kids": 550,
+      "special": 1730,
+      "half": 750
     },
     "allergies": ["soy", "wheat", "egg", "dairy"],
     "availableAt": ["Lunch", "Sunset", "Dinner"],
@@ -24,10 +25,10 @@
     "category": "Ramen",
     "imageUrl": "/images/menu/red-miso.jpg",
     "priceYen": {
-      "normal": 1080,
-      "+egg": 1240,
-      "kake": 750,
-      "special": 1810
+      "normal": 1160,
+      "+egg": 1330,
+      "kake": 800,
+      "special": 1860
     },
     "allergies": ["soy", "wheat", "egg", "dairy"],
     "availableAt": ["Dinner"],
@@ -41,9 +42,9 @@
     "category": "Ramen",
     "imageUrl": "/images/menu/spicy-miso.jpg",
     "priceYen": {
-      "normal": 1180,
-      "kake": 750,
-      "special": 1870
+      "normal": 1230,
+      "kake": 800,
+      "special": 1920
     },
     "allergies": ["soy", "wheat", "egg", "dairy"],
     "availableAt": ["Dinner"],
@@ -57,11 +58,12 @@
     "category": "Ramen",
     "imageUrl": "/images/menu/toyono-ramen.jpg",
     "priceYen": {
-      "normal": 1100,
-      "asari clams": 1340,
-      "asari clams & butter": 1520,
-      "kake": 700,
-      "kids": 500
+      "normal": 1150,
+      "asari clams": 1380,
+      "asari clams & butter": 1560,
+      "kake": 750,
+      "kids": 550,
+      "half": 750
     },
     "allergies": ["soy", "wheat", "shellfish"],
     "availableAt": ["Dinner", "Midnight"],
@@ -75,8 +77,8 @@
     "category": "Ramen",
     "imageUrl": "/images/menu/vegan-tantanmen.jpg",
     "priceYen": {
-      "normal": 1180,
-      "vegan": 1350
+      "normal": 1230,
+      "vegan": 1400
     },
     "allergies": ["soy", "peanuts"],
     "availableAt": ["Dinner"],
@@ -90,12 +92,12 @@
     "category": "Ramen",
     "imageUrl": "/images/menu/tsukemen-ver8.jpg",
     "priceYen": {
-      "150g": 1250,
-      "200g": 1300,
-      "300g": 1450,
-      "special 150g": 1840,
-      "special 200g": 1890,
-      "special 300g": 2040
+      "150g": 1300,
+      "200g": 1350,
+      "300g": 1500,
+      "special 150g": 1890,
+      "special 200g": 1940,
+      "special 300g": 2090
     },
     "allergies": ["soy", "wheat", "egg", "dairy"],
     "availableAt": ["Dinner"],
@@ -124,8 +126,8 @@
     "category": "Ramen",
     "imageUrl": "/images/menu/vegi-miso.jpg",
     "priceYen": {
-      "normal": 1680,
-      "gluten-free noodles": 2100
+      "normal": 1790,
+      "gluten-free noodles": 2150
     },
     "allergies": ["soy"],
     "availableAt": ["Lunch", "Dinner"],
@@ -165,7 +167,7 @@
     "dietary": ["pork"],
     "category": "Ramen",
     "imageUrl": "/images/menu/red-white-blend.jpg",
-    "priceYen": 1250,
+    "priceYen": 1300,
     "allergies": ["wheat", "soy", "egg", "dairy"],
     "availableAt": ["Midnight"],
     "description": "The best of both worlds—a harmonious blend of our iconic white miso and bold red miso broths. This bowl delivers a balanced, well-rounded depth that is neither too mild nor too intense. A must-try for those who love the Mitsukabōzu miso philosophy.",
@@ -178,9 +180,9 @@
     "category": "Ramen",
     "imageUrl": "/images/menu/midnight-tsukemen-6.jpg",
     "priceYen": {
-      "150g": 1530,
-      "200g": 1580,
-      "300g": 1730
+      "150g": 1580,
+      "200g": 1630,
+      "300g": 1780
     },
     "allergies": ["soy", "wheat", "egg", "pork"],
     "availableAt": ["Midnight"],
