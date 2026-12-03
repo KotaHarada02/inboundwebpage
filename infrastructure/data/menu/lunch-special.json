@@ -6,10 +6,10 @@
     "category": "LunchSpecial",
     "imageUrl": "/images/menu/fermentation-gozen.jpg",
     "priceYen": {
-      "3 plates": 1920,
-      "5 plates": 2220,
-      "3 plates + drink": 2420,
-      "5 plates + drink": 2720
+      "3 plates": 1970,
+      "5 plates": 2270,
+      "3 plates + drink": 2470,
+      "5 plates + drink": 2770
     },
     "allergies": [],
     "availableAt": ["Lunch"],
@@ -23,9 +23,9 @@
     "category": "LunchSpecial",
     "imageUrl": "/images/menu/kids-ramen.jpg",
     "priceYen": {
-      "kids' plate": 800,
-      "white miso ramen (kids)": 500,
-      "rice (kids)": 330
+      "kids' plate": 850,
+      "white miso ramen (kids)": 550,
+      "rice (kids)": 350
     },
     "allergies": [],
     "availableAt": ["Lunch"],
@@ -38,7 +38,7 @@
     "dietary": [],
     "category": "LunchSpecial",
     "imageUrl": "/images/menu/karaage-shin.jpg",
-    "priceYen": 1380,
+    "priceYen": 1430,
     "allergies": ["chicken", "wheat", "soy"],
     "availableAt": ["Lunch", "Sunset"],
     "description": "A hearty lunch set featuring our signature Shin fermented fried chicken, served with rice and seasonal accompaniments. A satisfying, well-rounded meal.",
@@ -49,18 +49,18 @@
     "name": "Lunch Set",
     "dietary": [],
     "category": "LunchSpecial",
-    "imageUrl": "/images/menu/hiru-nomi-set.jpg",
+    "imageUrl": "/images/menu/hiru-set.jpg",
     "priceYen": {
-      "A: ramen": 1100,
-      "B: ramen + salad": 1300,
-      "C: ramen + karaage": 1480,
-      "D: ramen + beer": 1480,
-      "E: ramen + sake": 1480,
-      "F: ramen + soft drink": 1200
+      "A: small plate & rice": 700,
+      "B: Shin fried chicken & rice": 750,
+      "C: 2 small plates": 480,
+      "D: Shin fried chicken": 590,
+      "E: meat miso rice": 520,
+      "F: rice": 380
     },
-    "allergies": [],
+    "allergies": ["chicken", "wheat", "soy"],
     "availableAt": ["Lunch"],
-    "description": "A flexible daytime set built around your choice of ramen. Pick the combination that suits your appetite and mood — keep it simple with just ramen (Set A), add our signature fermented fried chicken (Set C), or treat yourself to a glass of Minoh Beer or Akishika Sake alongside your bowl (Sets D & E). Each set is designed for a complete, satisfying lunch experience at Mitsukabōzu.",
-    "ingredients": ["choice of ramen", "choice of side or drink"]
+    "description": "Side sets to round out your ramen. Choose a seasonal small plate with rice, our Shin fermented fried chicken, meat miso rice, and more.",
+    "ingredients": ["seasonal small plates", "rice", "shin fermented fried chicken", "meat miso"]
   }
 ]

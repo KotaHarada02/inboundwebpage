@@ -15,6 +15,7 @@ export interface RestaurantInfo {
 export type MenuCategory =
   | 'Ramen'
   | 'Kaedama'
+  | 'Rice'
   | 'Beer'
   | 'JapaneseSake'
   | 'Wine'

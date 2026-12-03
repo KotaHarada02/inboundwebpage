@@ -286,7 +286,21 @@ body {
   .menu-card-image {
     @apply object-cover cursor-zoom-in group-hover:scale-105 transition-transform duration-700 ease-out;
   }
+  .menu-rail-arrow {
+    @apply hidden md:flex absolute top-[6.5rem] -translate-y-1/2 z-10 w-10 h-10 items-center justify-center rounded-full bg-background/90 text-kasshoku border border-kasshoku/15 shadow-[0_4px_16px_-6px_rgba(91,58,41,0.35)] hover:text-shibu-aka transition-opacity duration-300;
+  }
   .menu-card-more {
     @apply inline-flex items-center gap-1 text-shibu-aka text-xs mt-1.5 hover:text-shibu-aka-deep transition-colors;
   }
+}
+
+@keyframes menu-rail-hint {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(3px); }
+}
+.menu-rail-hint {
+  animation: menu-rail-hint 1.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-rail-hint { animation: none; }
 }

@@ -191,7 +191,7 @@ export default function AdminDashboard() {
     .filter(item => filterCategory === 'All' || item.category === filterCategory)
     .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
 
-  const categories = ['All', 'Ramen', 'Beer', 'JapaneseSake', 'Ippin', 'LunchSpecial', 'DinnerSpecial', 'SunsetSpecial', 'Kaedama', 'Event'];
+  const categories = ['All', 'Ramen', 'Kaedama', 'Rice', 'Ippin', 'Beer', 'JapaneseSake', 'Wine', 'SoftDrink', 'Dessert', 'LunchSpecial', 'SunsetSpecial', 'DinnerSpecial', 'Event'];
   
   const categoryLabels: Record<string, string> = {
     'All': 'すべて',
@@ -203,6 +203,10 @@ export default function AdminDashboard() {
     'DinnerSpecial': 'ディナースペシャル',
     'SunsetSpecial': 'サンセットスペシャル',
     'Kaedama': '替え玉',
+    'Rice': 'ご飯',
+    'Wine': 'ワイン',
+    'SoftDrink': 'ソフトドリンク',
+    'Dessert': 'デザート',
     'Event': 'イベント'
   };
 
@@ -656,6 +660,10 @@ function MenuItemForm({
             <option value="DinnerSpecial">ディナースペシャル</option>
             <option value="SunsetSpecial">サンセットスペシャル</option>
             <option value="Kaedama">替え玉</option>
+            <option value="Rice">ご飯</option>
+            <option value="Wine">ワイン</option>
+            <option value="SoftDrink">ソフトドリンク</option>
+            <option value="Dessert">デザート</option>
             <option value="Event">イベント</option>
           </select>
         </div>

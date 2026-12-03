@@ -33,7 +33,7 @@ export function MenuItemCard({
         delay: Math.min(index * 0.07, 0.35),
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="flex-none w-72 snap-center"
+      className="flex-none w-[76vw] max-w-[18rem] snap-start"
     >
       <Card.Root variant="soft" hoverLift className="group h-full flex flex-col">
         {/* Dish Image + Price Overlay */}

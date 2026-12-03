@@ -5,7 +5,7 @@
     "dietary": [],
     "category": "Ippin",
     "imageUrl": "/images/menu/ippin-5.jpg",
-    "priceYen": 1600,
+    "priceYen": 1680,
     "allergies": [],
     "availableAt": ["Dinner"],
     "description": "A tasting plate of small dishes, handpicked by our staff. Each set is different—what you get is a surprise! A perfect way to sample a variety of flavors.",
@@ -17,7 +17,7 @@
     "dietary": [],
     "category": "Ippin",
     "imageUrl": "/images/menu/potato-salad.jpg",
-    "priceYen": 590,
+    "priceYen": 630,
     "allergies": ["egg", "soy"],
     "availableAt": ["Dinner", "Midnight"],
     "description": "Homestyle potato salad with soft-boiled eggs and special miso mayo sauce.",
@@ -29,7 +29,7 @@
     "dietary": [],
     "category": "Ippin",
     "imageUrl": "/images/menu/karaage-shin.jpg",
-    "priceYen": 680,
+    "priceYen": 730,
     "allergies": ["chicken"],
     "availableAt": ["Lunch", "Sunset", "Dinner", "Midnight"],
     "description": "Minimalist, umami-rich fried chicken marinated with onion koji and garlic, then fermented and fried.",
@@ -42,8 +42,8 @@
     "category": "Ippin",
     "imageUrl": "/images/menu/miso-chashu-carpaccio.jpg",
     "priceYen": {
-      "1 serving": 580,
-      "2–3 servings": 1100
+      "1 serving": 630,
+      "2–3 servings": 1200
     },
     "allergies": ["pork", "soy"],
     "availableAt": ["Lunch", "Sunset", "Dinner", "Midnight"],
@@ -68,7 +68,7 @@
     "dietary": ["vegan"],
     "category": "Ippin",
     "imageUrl": "/images/menu/fermented-fries.jpg",
-    "priceYen": 540,
+    "priceYen": 580,
     "allergies": [],
     "availableAt": ["Dinner"],
     "description": "Fries made from Japanese potatoes, salt-water fermented before frying. Unique tangy umami flavor.",
@@ -92,7 +92,7 @@
     "dietary": ["vegan"],
     "category": "Ippin",
     "imageUrl": "/images/menu/local-pickles.jpg",
-    "priceYen": 480,
+    "priceYen": 530,
     "allergies": [],
     "availableAt": ["Lunch", "Dinner", "Midnight"],
     "description": "A colorful assortment of locally grown vegetables, pickled with a variety of our house-made koji. Crisp, refreshing, and rich in natural umami.",
@@ -132,8 +132,8 @@
     "category": "Ippin",
     "imageUrl": "/images/menu/choinomi-set.jpg",
     "priceYen": {
-      "choi-nomi": 1360,
-      "yoidore": 2880
+      "choi-nomi": 1420,
+      "yoidore": 2980
     },
     "allergies": [],
     "availableAt": ["Sunset", "Dinner"],
@@ -146,7 +146,7 @@
     "dietary": [],
     "category": "Ippin",
     "imageUrl": "/images/menu/hiruno-mi-set.jpg",
-    "priceYen": 1360,
+    "priceYen": 1420,
     "allergies": [],
     "availableAt": ["Sunset"],
     "description": "A midday drinking set—a relaxed pairing of a house-selected appetizer with your choice of beer, sake, or wine. Perfect for a leisurely afternoon at Mitsukabōzu.",
@@ -159,8 +159,8 @@
     "category": "Ippin",
     "imageUrl": "/images/menu/kobachi.jpg",
     "priceYen": {
-      "1 plate": 220,
-      "2 plates": 440
+      "1 plate": 240,
+      "2 plates": 480
     },
     "allergies": [],
     "availableAt": ["Lunch", "Sunset", "Dinner", "Midnight"],
