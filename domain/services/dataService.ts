@@ -11,6 +11,7 @@ import lunchSpecial from '@/infrastructure/data/menu/lunch-special.json';
 import sunsetSpecial from '@/infrastructure/data/menu/sunset-special.json';
 import dinnerSpecial from '@/infrastructure/data/menu/dinner-special.json';
 import accessData from '@/infrastructure/data/access.json';
+import { hasExistingMenuImage } from '@/lib/existingMenuImages';
 import {
   FoodDrinkItem,
   MenuItem,
@@ -39,18 +40,16 @@ export function getMenuItems(): MenuItem[] {
 
 export function getFoodDrinks(): FoodDrinkItem[] {
   return menuData
-    .filter((m) => ['Beer', 'JapaneseSake', 'Ramen'].includes(m.category))
+    .filter((m) => ['Beer', 'JapaneseSake', 'Ramen'].includes(m.category) && hasExistingMenuImage(m.imageUrl))
     .map((item) => {
       const category =
         item.category === 'Beer' ? 'beer' : item.category === 'JapaneseSake' ? 'sake' : 'ramen';
-      const imageUrl =
-        item.imageUrl && !item.imageUrl.includes('.DS_Store') ? item.imageUrl : '/placeholder.svg';
       return {
         id: item.id,
         name: item.name,
         category,
         highlight: (item.description || '').split('\n')[0] || '',
-        imageUrl,
+        imageUrl: item.imageUrl,
         description: item.description || '',
       } as FoodDrinkItem;
     });

@@ -4,6 +4,7 @@ import Providers from '@/components/Providers';
 import Header from '@/components/Header';
 import { Footer } from '@/components/ui/Footer';
 import { RestaurantJsonLd } from '@/components/seo/RestaurantJsonLd';
+import { DEFAULT_OG_IMAGE } from '@/lib/seo';
 import { siteConfig } from '@/lib/siteConfig';
 
 // next/font は vinext だと 500 個近い @font-face を全ページの HTML にインライン展開し
@@ -14,9 +15,8 @@ const GOOGLE_FONTS_URL =
   'https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Serif+JP:wght@300;400;500;700&display=swap';
 
 const SITE_URL = siteConfig.url;
-const SITE_NAME = 'Mitsukabose — Fermented Miso Ramen & Craft Beer';
-const SITE_DESCRIPTION =
-  'Mitsukabose (みつか坊主) is a fermentation-driven miso ramen and craft beer destination in Hotarugaike, Toyonaka, Osaka. Discover slow-brewed white-miso ramen, Akishika sake, and seasonal small plates 1 minute from Hotarugaike Station.';
+const SITE_TITLE = 'Mitsukabose — Miso Ramen & Craft Beer near Itami Airport, Osaka';
+const SITE_DESCRIPTION = siteConfig.description;
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -30,24 +30,31 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: SITE_NAME,
+    default: SITE_TITLE,
     template: '%s | Mitsukabose',
   },
   description: SITE_DESCRIPTION,
-  applicationName: 'Mitsukabose',
-  authors: [{ name: 'Mitsukabose', url: SITE_URL }],
-  creator: 'Mitsukabose',
-  publisher: 'Mitsukabose',
+  applicationName: siteConfig.shortName,
+  authors: [{ name: siteConfig.shortName, url: SITE_URL }],
+  creator: siteConfig.shortName,
+  publisher: siteConfig.shortName,
   generator: 'Next.js',
   keywords: [
     'Mitsukabose',
     'みつか坊主',
     'miso ramen',
     '味噌ラーメン',
+    'Itami Airport ramen',
+    'Osaka Airport ramen',
+    'vegan ramen Osaka',
+    'vegetarian ramen Osaka',
+    'gluten-free beer Osaka',
     'fermentation',
     '発酵',
     'craft beer',
     'クラフトビール',
+    'Minoh Beer',
+    'Orizé Brewing',
     'Akishika sake',
     '秋鹿',
     'Hotarugaike',
@@ -60,35 +67,20 @@ export const metadata: Metadata = {
   category: 'restaurant',
   referrer: 'origin-when-cross-origin',
   formatDetection: { email: false, address: false, telephone: false },
-  alternates: {
-    canonical: '/',
-    languages: {
-      'en-US': '/',
-      'ja-JP': '/',
-    },
-  },
   openGraph: {
     type: 'website',
-    locale: 'en_US',
-    alternateLocale: ['ja_JP'],
+    locale: siteConfig.locale,
     url: SITE_URL,
-    siteName: 'Mitsukabose',
-    title: SITE_NAME,
+    siteName: siteConfig.shortName,
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [
-      {
-        url: siteConfig.ogImage,
-        width: 1920,
-        height: 1280,
-        alt: 'The Mitsukabose chef presenting a bowl of miso ramen at the open kitchen counter',
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
-    title: SITE_NAME,
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [siteConfig.ogImage],
+    images: [DEFAULT_OG_IMAGE.url],
     creator: '@mitsukabose',
     site: '@mitsukabose',
   },
@@ -107,10 +99,13 @@ export const metadata: Metadata = {
       'max-video-preview': -1,
     },
   },
-  verification: {
-    // 必要に応じて Google Search Console の verification コードを設定
-    // google: 'xxxxxxxxxxxxxxxx',
-  },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
   other: {
     'msapplication-TileColor': '#5B3A29',
   },

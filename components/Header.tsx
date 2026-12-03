@@ -89,7 +89,7 @@ export default function Header() {
               Fermented Miso Ramen
             </span>
             <span className="text-xl md:text-2xl font-light tracking-[0.25em] text-foreground mt-1">
-              <span className="text-shibu-aka">MI</span>TSUKA{' '}
+              <span className="text-shibu-aka">MI</span>TSUKA
               <span className="text-shibu-aka">B</span>OSE
             </span>
           </Link>

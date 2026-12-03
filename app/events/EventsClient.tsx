@@ -43,8 +43,8 @@ export default function EventsClient() {
             </div>
 
             <h1 className="font-serif text-5xl md:text-7xl font-light mb-6 text-washi tracking-wide">
-              <span className="block">Join Our</span>
-              <span className="text-kohaku italic">Community</span>
+              <span className="block">Mitsukabose</span>
+              <span className="text-kohaku italic">Guest Rewards</span>
             </h1>
 
             <p className="text-lg text-washi/80 max-w-2xl mx-auto mb-12 font-light leading-relaxed">
@@ -54,7 +54,7 @@ export default function EventsClient() {
         </div>
       </section>
 
-      <main className="max-w-6xl mx-auto px-4 py-20">
+      <div className="max-w-6xl mx-auto px-4 py-20">
         {/* Intro */}
         <motion.section
           initial="hidden"
@@ -111,7 +111,7 @@ export default function EventsClient() {
                   <p>
                     Simply mention that you visited our website when you come in, and we&apos;ll
                     give you a special{' '}
-                    <span className="text-shibu-aka font-medium">Mitsukabōzu sticker</span> as
+                    <span className="text-shibu-aka font-medium">Mitsukabose sticker</span> as
                     a thank-you gift.
                   </p>
                 </div>
@@ -132,7 +132,7 @@ export default function EventsClient() {
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-shibu-aka mt-1">·</span>
-                      Receive your free Mitsukabōzu sticker
+                      Receive your free Mitsukabose sticker
                     </li>
                   </ul>
                 </div>
@@ -219,7 +219,7 @@ export default function EventsClient() {
             <p>· Google reviews must be genuine and posted from your personal account.</p>
             <p>· These promotions are valid for dine-in customers only.</p>
             <p>
-              · Mitsukabōzu reserves the right to modify or discontinue these promotions at
+              · Mitsukabose reserves the right to modify or discontinue these promotions at
               any time.
             </p>
           </div>
@@ -260,7 +260,7 @@ export default function EventsClient() {
             </div>
           </div>
         </motion.section>
-      </main>
+      </div>
     </div>
   );
 }

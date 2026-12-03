@@ -1,20 +1,15 @@
 import type { Metadata } from 'next';
 import AccessClient from './AccessClient';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Access — 1 min from Hotarugaike Station, Toyonaka',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Access & Hours — 1 Stop from Itami Airport (ITM)',
   description:
-    'Find Mitsukabose on the 2nd floor of the Airport Center Building, 1 minute from Hotarugaike Station East Exit (Hankyu Takarazuka Line & Osaka Monorail). Wed–Sat 11:30–24:00, Sun 11:30–22:00.',
-  alternates: { canonical: '/access' },
-  openGraph: {
-    title: 'Access — Mitsukabose, Hotarugaike',
-    description:
-      '1 minute from Hotarugaike Station East Exit. 2F Airport Center Bldg., Toyonaka, Osaka.',
-    url: '/access',
-    type: 'website',
-  },
-};
+    '1 min walk from Hotarugaike Station East Exit, 1 stop (3 min) from Osaka Itami Airport (ITM) on the Osaka Monorail. Open Wed–Sat 11:30–24:00, Sun 11:30–22:00.',
+  path: '/access',
+  ogTitle: 'Access & Hours — 1 Stop from Itami Airport (ITM) | Mitsukabose',
+});
 
 export default function AccessPage() {
   return (

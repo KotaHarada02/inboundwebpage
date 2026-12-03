@@ -6,7 +6,7 @@ export function RestaurantJsonLd() {
     '@type': ['Restaurant', 'LocalBusiness'],
     '@id': `${siteConfig.url}/#restaurant`,
     name: siteConfig.name,
-    alternateName: ['みつか坊主', 'Mitsukabōzu', 'Mitsuka Bose'],
+    alternateName: ['みつか坊主', 'Mitsuka Bose', 'Mitsukabōzu', '発酵と味噌ラーメン みつか坊主'],
     url: siteConfig.url,
     description: siteConfig.description,
     image: [
@@ -15,7 +15,7 @@ export function RestaurantJsonLd() {
     ],
     telephone: siteConfig.telephone,
     priceRange: '¥¥',
-    servesCuisine: ['Ramen', 'Miso Ramen', 'Japanese', 'Fermentation Cuisine'],
+    servesCuisine: ['Miso Ramen', 'Ramen', 'Japanese', 'Vegan Ramen', 'Fermentation Cuisine'],
     acceptsReservations: false,
     publicAccess: true,
     smokingAllowed: false,
@@ -45,7 +45,7 @@ export function RestaurantJsonLd() {
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: ['Wednesday', 'Thursday', 'Friday', 'Saturday'],
         opens: '11:30',
-        closes: '24:00',
+        closes: '23:59',
       },
       {
         '@type': 'OpeningHoursSpecification',
@@ -73,7 +73,7 @@ export function RestaurantJsonLd() {
     url: siteConfig.url,
     name: siteConfig.name,
     description: siteConfig.description,
-    inLanguage: ['en', 'ja'],
+    inLanguage: 'en',
     publisher: { '@id': `${siteConfig.url}/#restaurant` },
   };
 

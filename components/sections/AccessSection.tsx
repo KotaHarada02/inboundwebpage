@@ -1,6 +1,7 @@
 'use client';
 
 import { getAccessInfo } from '@/domain/services/dataService';
+import { siteConfig } from '@/lib/siteConfig';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { MapPin, Train, Clock, ExternalLink } from 'lucide-react';
@@ -103,7 +104,7 @@ export default function AccessSection() {
                     </h3>
                     <p className="text-foreground-soft font-light">{accessInfo.station}</p>
                     <p className="text-muted text-sm mt-1 font-light">
-                      {accessInfo.walkTime} walk · directly connected
+                      {accessInfo.walkTime} walk · 1 stop (3 min) from Osaka Itami Airport (ITM) on the Osaka Monorail
                     </p>
                   </div>
                 </div>
@@ -129,7 +130,7 @@ export default function AccessSection() {
                       Toyonaka, Osaka 560-0032, Japan
                     </p>
                     <a
-                      href={`https://www.google.com/maps/search/?api=1&query=Mitsukabose+Toyonaka+Osaka`}
+                      href={siteConfig.links.map}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 mt-2 text-xs text-shibu-aka hover:text-shibu-aka-deep transition-colors font-light"

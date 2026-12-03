@@ -24,7 +24,7 @@ export function Footer() {
           {/* Brand block */}
           <div>
             <p className="font-serif text-xl tracking-[0.25em] text-washi mb-3">
-              MITSUKA BOSE
+              MITSUKABOSE
             </p>
             <p className="text-sm text-washi/70 leading-relaxed mb-4">
               A fermentation-driven miso ramen &amp; craft beer house in
@@ -91,17 +91,18 @@ export function Footer() {
               {[
                 { href: '/', label: 'Home' },
                 { href: '/menu', label: 'Menu' },
-                { href: '/food-and-drinks', label: 'Food &amp; Drinks' },
-                { href: '/ramen', label: 'Ramen' },
+                { href: '/food-and-drinks', label: 'Food & Drinks' },
                 { href: '/events', label: 'Events' },
                 { href: '/access', label: 'Access' },
+                { href: '/#faq', label: 'FAQ' },
               ].map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     className="link-underline text-washi/80 hover:text-kohaku transition-colors"
-                    dangerouslySetInnerHTML={{ __html: item.label }}
-                  />
+                  >
+                    {item.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -109,7 +110,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-washi/10 flex flex-col md:flex-row justify-between items-center gap-2 text-xs text-washi/50">
-          <p>© {year} Mitsukabōzu. All rights reserved.</p>
+          <p>© {year} Mitsukabose (みつか坊主). All rights reserved.</p>
           <p className="tracking-widest uppercase">Crafted with fermentation &amp; care.</p>
         </div>
       </div>

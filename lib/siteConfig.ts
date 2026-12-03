@@ -1,9 +1,10 @@
 export const siteConfig = {
-  name: 'Mitsukabose — Fermented Miso Ramen & Craft Beer',
+  name: 'Mitsukabose',
   shortName: 'Mitsukabose',
+  nameJa: 'みつか坊主',
   url: 'https://www.mitsukabose.jp',
   description:
-    'Mitsukabose (みつか坊主) is a fermentation-driven miso ramen and craft beer destination in Hotarugaike, Toyonaka, Osaka. Slow-brewed white-miso ramen, Akishika sake, and seasonal small plates 1 minute from Hotarugaike Station.',
+    'Mitsukabose (みつか坊主) serves fermented miso ramen, vegan ramen, Akishika sake & craft beer 1 min from Hotarugaike Station — 1 stop from Osaka Itami Airport (ITM).',
   locale: 'en_US',
   telephone: '+81-6-6850-3532',
   ogImage: '/images/hero/0054_1N0A0937.jpg',

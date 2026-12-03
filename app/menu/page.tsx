@@ -2,25 +2,21 @@ import type { Metadata } from 'next';
 import MenuClient from './MenuClient';
 import { getMenuItems } from '@/domain/services/dataService';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Menu — Miso Ramen, Akishika Sake & Fermented Small Plates',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Menu — Miso Ramen, Vegan Tantanmen & Craft Beer',
   description:
-    'Explore the full Mitsukabose menu: signature white-miso ramen, vegan tantanmen, fermented side dishes, Akishika sake, craft beer, and seasonal sets. Updated for 2026.',
-  alternates: { canonical: '/menu' },
-  openGraph: {
-    title: 'Mitsukabose Menu — Fermented Miso Ramen & Craft Beer',
-    description:
-      'Slow-brewed white-miso ramen, vegan tantanmen, Akishika sake, craft beer and seasonal small plates in Hotarugaike, Osaka.',
-    url: '/menu',
-    type: 'website',
+    'Explore the Mitsukabose menu in Hotarugaike, Osaka: white & red miso ramen, vegan tantanmen, fermented small plates, Akishika sake & Minoh craft beer.',
+  path: '/menu',
+  ogTitle: 'Mitsukabose Menu — Miso Ramen, Vegan Tantanmen & Craft Beer',
+  image: {
+    url: '/images/hero/0303_1N0A1489.jpg',
+    width: 1920,
+    height: 1280,
+    alt: 'Guests dining on bowls of fermented miso ramen at Mitsukabose in Hotarugaike, Osaka',
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Mitsukabose Menu — Fermented Miso Ramen & Craft Beer',
-    description: 'Slow-brewed white-miso ramen, Akishika sake, craft beer and seasonal small plates.',
-  },
-};
+});
 
 export default function MenuPage() {
   const items = getMenuItems();
