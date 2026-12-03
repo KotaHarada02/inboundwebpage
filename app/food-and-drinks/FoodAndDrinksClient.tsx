@@ -119,14 +119,14 @@ export default function FoodAndDrinksClient() {
             <div className="mb-6 inline-flex items-center">
               <div className="h-px w-12 bg-kohaku-soft" />
               <span className="mx-4 text-kohaku-soft font-light uppercase tracking-[0.4em] text-xs">
-                Authentic Experience
+                Mitsukabose · Osaka Fermentation
               </span>
               <div className="h-px w-12 bg-kohaku-soft" />
             </div>
 
             <h1 className="font-serif text-5xl md:text-7xl font-light mb-6 text-washi tracking-wide">
-              <span className="block">Taste of</span>
-              <span className="text-kohaku italic">Japan</span>
+              <span className="block">Miso Ramen,</span>
+              <span className="text-kohaku italic">Sake &amp; Craft Beer</span>
             </h1>
 
             <p className="text-lg text-washi/80 max-w-2xl mx-auto mb-12 font-light leading-relaxed">
@@ -194,7 +194,7 @@ export default function FoodAndDrinksClient() {
         </div>
       </nav>
 
-      <main className="max-w-6xl mx-auto px-4 py-20">
+      <div className="max-w-6xl mx-auto px-4 py-20">
         {/* Introduction */}
         <motion.section
           initial="hidden"
@@ -361,7 +361,7 @@ export default function FoodAndDrinksClient() {
             </Link>
           </div>
         </motion.section>
-      </main>
+      </div>
     </div>
   );
 }

@@ -1,20 +1,21 @@
 import type { Metadata } from 'next';
 import FoodAndDrinksClient from './FoodAndDrinksClient';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Food & Drinks — Miso Ramen, Akishika Sake, Minoh & Orizé Beer',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Food & Drinks — Miso Ramen, Sake & Craft Beer',
   description:
-    'A curated showcase of Mitsukabose pairings: slow-brewed white-miso ramen, Akishika Shuzō sake from Osaka, Minoh craft beer, and the rice-based Orizé Brewing lineup.',
-  alternates: { canonical: '/food-and-drinks' },
-  openGraph: {
-    title: 'Food & Drinks — Mitsukabose',
-    description:
-      'Miso ramen, Akishika sake, Minoh craft beer, and Orizé rice ale — pairings born in Osaka.',
-    url: '/food-and-drinks',
-    type: 'website',
+    'Discover Mitsukabose pairings in Osaka: fermented miso ramen, organic Akishika sake from Nose, Minoh craft beer & gluten-free Orizé rice-koji beer.',
+  path: '/food-and-drinks',
+  ogTitle: 'Food & Drinks — Miso Ramen, Sake & Craft Beer | Mitsukabose',
+  image: {
+    url: '/images/food-and-drinks/mitsukabose-food.jpg',
+    width: 1400,
+    height: 912,
+    alt: 'Mitsukabose fermented miso ramen and seasonal small plates in Hotarugaike, Osaka',
   },
-};
+});
 
 export default function FoodAndDrinksPage() {
   return (

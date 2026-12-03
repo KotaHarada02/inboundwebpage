@@ -251,7 +251,7 @@ export default function MenuClient({
               transition={{ duration: 0.8, delay: 0.1 }}
               className="font-serif text-5xl md:text-6xl font-light text-foreground mb-4 tracking-wide"
             >
-              Menu
+              Mitsukabose Menu
             </motion.h1>
             <motion.div
               initial={{ opacity: 0 }}
@@ -267,6 +267,9 @@ export default function MenuClient({
               </p>
               <div className="w-10 h-px bg-kasshoku/25" />
             </motion.div>
+            <p className="mt-4 text-xs tracking-wider text-muted font-light">
+              English Menu · Vegan &amp; Vegetarian Ramen · Gluten-Free Craft Beer · Cards &amp; IC Accepted
+            </p>
           </div>
         </header>
 
@@ -279,7 +282,7 @@ export default function MenuClient({
           onSelectSection={scrollToSection}
         />
 
-        <main className="relative z-10 max-w-4xl mx-auto px-4 py-10 md:py-12">
+        <div className="relative z-10 max-w-4xl mx-auto px-4 py-10 md:py-12">
           {specials.length > 0 && (
             <section
               id="section-specials"
@@ -315,7 +318,7 @@ export default function MenuClient({
               {renderSectionBody(sec)}
             </section>
           ))}
-        </main>
+        </div>
       </div>
     </TooltipProvider>
   );

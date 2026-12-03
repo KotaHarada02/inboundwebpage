@@ -32,25 +32,25 @@ export default function AccessClient() {
   return (
     <div className="min-h-screen bg-background">
       <DecorativeBackground />
-      <main className="relative z-10">
+      <div className="relative z-10">
         {/* Page Header */}
         <header className="relative z-10 pt-20 pb-16 px-4 text-center">
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="max-w-xl mx-auto"
+            className="max-w-2xl mx-auto"
           >
             <p className="text-xs tracking-[0.5em] text-kohaku uppercase mb-3">
               How to find us
             </p>
             <h1 className="font-serif text-5xl md:text-6xl font-light text-foreground mb-3 tracking-wide">
-              Access
+              Access &amp; Hours
             </h1>
             <p className="text-lg text-foreground-soft font-light">
               <span className="font-serif tracking-[0.3em]">アクセス</span>
               <span className="mx-3 text-muted">·</span>
-              1 min from Hotarugaike Station
+              1 min from Hotarugaike Station · 1 stop from Itami Airport (ITM)
             </p>
           </motion.div>
         </header>
@@ -102,7 +102,21 @@ export default function AccessClient() {
                 <AccessRow
                   icon={<Train className="w-5 h-5 text-shibu-aka" />}
                   title="By Train"
-                  body={<p className="text-foreground-soft leading-relaxed">{restaurantInfo.access}</p>}
+                  body={
+                    <div className="space-y-2 text-foreground-soft leading-relaxed">
+                      <p>{restaurantInfo.access}</p>
+                      <ul className="text-sm space-y-1">
+                        <li>
+                          <span className="font-medium text-foreground">From Osaka Itami Airport (ITM):</span>{' '}
+                          1 stop (~3 min) on the Osaka Monorail to Hotarugaike Station, then 1 min from the East Exit.
+                        </li>
+                        <li>
+                          <span className="font-medium text-foreground">From Osaka-Umeda:</span>{' '}
+                          ~15 min on the Hankyu Takarazuka Line (Express) to Hotarugaike Station.
+                        </li>
+                      </ul>
+                    </div>
+                  }
                 />
                 <AccessRow
                   icon={<MapPin className="w-5 h-5 text-shibu-aka" />}
@@ -175,7 +189,7 @@ export default function AccessClient() {
             </motion.div>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

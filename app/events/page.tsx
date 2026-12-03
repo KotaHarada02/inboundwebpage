@@ -1,20 +1,15 @@
 import type { Metadata } from 'next';
 import EventsClient from './EventsClient';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Events & Community Rewards',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Events & Guest Rewards — Hotarugaike, Osaka',
   description:
-    'Join the Mitsukabose community. Get a free original sticker for visiting our website, or receive a premium miso sample for sharing your honest Google review.',
-  alternates: { canonical: '/events' },
-  openGraph: {
-    title: 'Events & Community Rewards — Mitsukabose',
-    description:
-      'Visit our website and get a free sticker. Share a Google review and receive a premium miso sample. Hotarugaike, Osaka.',
-    url: '/events',
-    type: 'website',
-  },
-};
+    'Visit Mitsukabose in Hotarugaike, Osaka for dine-in guest rewards: mention our website for a free sticker, or share a Google Maps review for a miso sample.',
+  path: '/events',
+  ogTitle: 'Events & Guest Rewards — Hotarugaike, Osaka | Mitsukabose',
+});
 
 export default function EventsPage() {
   return (

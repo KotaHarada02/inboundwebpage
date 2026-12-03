@@ -24,6 +24,7 @@ export default defineConfig({
         "!/images/*",
         "!/favicon.ico",
         "!/*.svg",
+        "!/llms.txt",
       ],
     },
     env: {

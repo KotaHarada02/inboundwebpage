@@ -6,9 +6,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Parallax } from 'react-scroll-parallax';
 import { ButtonLink } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
+import type { HeroImage } from '@/lib/getHeroImages';
 
 interface HeroSectionProps {
-  images: string[];
+  images: HeroImage[];
 }
 
 export default function HeroSection({ images }: HeroSectionProps) {
@@ -29,10 +30,10 @@ export default function HeroSection({ images }: HeroSectionProps) {
       {/* Background slideshow with parallax + crossfade */}
       <Parallax speed={-20} className="absolute inset-0 z-0">
         <AnimatePresence initial={false}>
-          {images.map((src, i) =>
+          {images.map((image, i) =>
             i === index ? (
               <motion.div
-                key={src}
+                key={image.src}
                 className="absolute inset-0"
                 initial={{ opacity: 0, scale: 1.08 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -40,8 +41,8 @@ export default function HeroSection({ images }: HeroSectionProps) {
                 transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
               >
                 <Image
-                  src={src}
-                  alt={`Hero background ${i + 1}`}
+                  src={image.src}
+                  alt={image.alt}
                   fill
                   className="object-cover"
                   priority={i === 0}
@@ -88,7 +89,7 @@ export default function HeroSection({ images }: HeroSectionProps) {
           className="mb-8"
         >
           <Badge variant="location" pulseDot>
-            Hotarugaike · Toyonaka · Osaka
+            Hotarugaike · 1 Stop from Itami Airport (ITM) · Osaka
           </Badge>
         </motion.div>
 
@@ -100,7 +101,7 @@ export default function HeroSection({ images }: HeroSectionProps) {
           className="mb-6"
         >
           <h1 className="font-serif text-5xl md:text-7xl lg:text-[5.5rem] font-light text-washi mb-4 tracking-wide text-balance leading-[1.1]">
-            <span className="block">Mitsuka Bose</span>
+            <span className="block">Mitsukabose</span>
             <motion.span
               className="block text-2xl md:text-3xl text-kohaku-soft mt-3 tracking-[0.35em] font-light"
               initial={{ opacity: 0, letterSpacing: '0.6em' }}
@@ -133,9 +134,9 @@ export default function HeroSection({ images }: HeroSectionProps) {
           transition={{ delay: 0.5, duration: 0.7 }}
           className="text-base md:text-lg text-washi/70 mb-10 max-w-xl font-light leading-relaxed"
         >
-          Savor the authentic depth of miso in Hotarugaike, Osaka.
+          Fermented miso ramen, vegan options &amp; local craft beer, 1 min from Hotarugaike Station.
           <span className="block mt-1 text-washi/50">
-            Where tradition and innovation intertwine in every bowl.
+            Just one monorail stop from Osaka Itami Airport (ITM).
           </span>
         </motion.p>
 

@@ -75,7 +75,7 @@ export default function Sidebar() {
                   Fermented Miso Ramen
                 </p>
                 <p className="font-serif text-xl tracking-[0.2em] text-foreground">
-                  MITSUKA BOSE
+                  MITSUKABOSE
                 </p>
               </div>
 
