@@ -2,12 +2,9 @@
 
 import type { MenuItem } from '@/domain/types';
 import { Badge } from '@/components/ui/Badge';
+import { formatYenAmount } from '@/lib/menuFormat';
 
-const yenFormatter = new Intl.NumberFormat('ja-JP');
-
-export function formatYenAmount(value: number): string {
-  return `¥${yenFormatter.format(value)}`;
-}
+export { formatYenAmount };
 
 export function PriceBadge({ priceYen }: { priceYen: MenuItem['priceYen'] }) {
   if (typeof priceYen === 'number') {

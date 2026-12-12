@@ -64,6 +64,14 @@ export default function FaqSection() {
         <Link href="/access" className="text-shibu-aka hover:text-shibu-aka-deep underline underline-offset-4">
           directions from Itami Airport (ITM)
         </Link>
+        . Guides:{' '}
+        <Link href="/vegan-ramen-osaka" className="text-shibu-aka hover:text-shibu-aka-deep underline underline-offset-4">
+          vegan ramen in Osaka
+        </Link>{' '}
+        ·{' '}
+        <Link href="/ramen-near-itami-airport" className="text-shibu-aka hover:text-shibu-aka-deep underline underline-offset-4">
+          ramen near Itami Airport
+        </Link>
         .
       </div>
     </section>
