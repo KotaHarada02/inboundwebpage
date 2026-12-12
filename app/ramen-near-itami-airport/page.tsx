@@ -125,6 +125,10 @@ export default function RamenNearItamiAirportPage() {
                 needed, so you can come straight from arrivals or stop by before check-in.
               </li>
               <li>
+                <strong className="font-medium text-foreground">Bring your suitcase:</strong> there
+                is space to keep your luggage while you eat, so you can come straight from your flight.
+              </li>
+              <li>
                 <strong className="font-medium text-foreground">How much time?</strong> The ride is
                 about 3 minutes each way. Add time to walk to the platform and wait for a train, plus
                 your meal, and always check your airline&apos;s check-in deadline.
