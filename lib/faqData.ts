@@ -72,6 +72,11 @@ export const AIRPORT_FAQS: ReadonlyArray<FaqItem> = [
       'One stop on the Osaka Monorail. Ride from Osaka Airport Station to Hotarugaike Station (about 3 minutes), then walk 1 minute from the East Exit to the 2nd floor of the Airport Center Building.',
   },
   {
+    question: 'Can I bring my suitcase?',
+    answer:
+      'Yes. There is space to keep your suitcase and luggage while you eat, so you can come straight from the airport or stop by on your way to a flight.',
+  },
+  {
     question: 'Do I need a reservation?',
     answer:
       'No. Mitsukabose is walk-in only, so you can drop by whenever your flight schedule allows during opening hours.',
