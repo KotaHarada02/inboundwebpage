@@ -108,7 +108,10 @@ export default function AccessClient() {
                       <ul className="text-sm space-y-1">
                         <li>
                           <span className="font-medium text-foreground">From Osaka Itami Airport (ITM):</span>{' '}
-                          1 stop (~3 min) on the Osaka Monorail to Hotarugaike Station, then 1 min from the East Exit.
+                          1 stop (~3 min) on the Osaka Monorail to Hotarugaike Station, then 1 min from the East Exit.{' '}
+                          <Link href="/ramen-near-itami-airport" className="text-shibu-aka link-underline">
+                            Step-by-step airport guide
+                          </Link>
                         </li>
                         <li>
                           <span className="font-medium text-foreground">From Osaka-Umeda:</span>{' '}

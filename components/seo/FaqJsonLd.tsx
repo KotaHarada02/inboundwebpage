@@ -1,10 +1,10 @@
-import { VISITOR_FAQS } from '@/lib/faqData';
+import { VISITOR_FAQS, type FaqItem } from '@/lib/faqData';
 
-export function FaqJsonLd() {
+export function FaqJsonLd({ items = VISITOR_FAQS }: { items?: ReadonlyArray<FaqItem> } = {}) {
   const json = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: VISITOR_FAQS.map((item) => ({
+    mainEntity: items.map((item) => ({
       '@type': 'Question',
       name: item.question,
       acceptedAnswer: {

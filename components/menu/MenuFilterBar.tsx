@@ -2,13 +2,9 @@
 
 import { motion } from 'framer-motion';
 import type { TimeSlot } from '@/domain/types';
+import { TIME_SLOTS } from '@/lib/menuFormat';
 
-export const TIME_SLOTS: Record<TimeSlot, { label: string; hours: string; note?: string }> = {
-  Lunch: { label: 'Lunch', hours: '11:30–14:30' },
-  Sunset: { label: 'Sunset', hours: '14:30–17:30' },
-  Dinner: { label: 'Dinner', hours: '17:30–22:00' },
-  Midnight: { label: 'Late Night', hours: '22:00–23:30', note: 'Wed–Sat' },
-};
+export { TIME_SLOTS };
 
 /** 今まさに営業中の時間帯（営業時間外なら null） */
 export function getOpenTimeSlot(now: Date = new Date()): TimeSlot | null {

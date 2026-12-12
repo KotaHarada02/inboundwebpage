@@ -95,6 +95,8 @@ export function Footer() {
                 { href: '/events', label: 'Events' },
                 { href: '/access', label: 'Access' },
                 { href: '/#faq', label: 'FAQ' },
+                { href: '/vegan-ramen-osaka', label: 'Vegan Ramen' },
+                { href: '/ramen-near-itami-airport', label: 'From Itami Airport' },
               ].map((item) => (
                 <li key={item.href}>
                   <Link

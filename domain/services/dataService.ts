@@ -58,3 +58,13 @@ export function getFoodDrinks(): FoodDrinkItem[] {
 export function getAccessInfo(): AccessInfo {
   return accessData;
 }
+
+/** Look up menu items by id, skipping any that no longer exist (keeps guide pages build-safe). */
+export function getMenuItemsByIds(ids: string[]): MenuItem[] {
+  const byId = new Map(menuData.map((m) => [m.id, m]));
+  return ids.map((id) => byId.get(id)).filter((m): m is MenuItem => Boolean(m));
+}
+
+export function getMenuItemById(id: string): MenuItem | undefined {
+  return menuData.find((m) => m.id === id);
+}
