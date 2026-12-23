@@ -104,17 +104,17 @@ body {
   letter-spacing: 0.02em;
 }
 
+/* -webkit- 付きを併記するとビルド時の圧縮で標準のほうが消え、Chrome でぼかしが効かなくなる。
+   接頭辞はビルドに任せる。 */
 .glass {
   background: var(--glass-bg);
   backdrop-filter: saturate(180%) blur(14px);
-  -webkit-backdrop-filter: saturate(180%) blur(14px);
   border: 1px solid var(--glass-border);
 }
 
 .glass-dark {
   background: rgba(31, 26, 20, 0.55);
   backdrop-filter: saturate(180%) blur(14px);
-  -webkit-backdrop-filter: saturate(180%) blur(14px);
   border: 1px solid rgba(251, 247, 241, 0.08);
   color: var(--washi);
 }
@@ -274,33 +274,45 @@ body {
   .card-title {
     @apply font-serif text-lg sm:text-xl font-light text-foreground tracking-wide leading-snug;
   }
-  .price-row {
-    @apply flex justify-between items-baseline py-0.5;
+  .menu-photo-row {
+    @apply relative flex gap-3.5 border-b border-kasshoku/10;
   }
-  .price-row-label {
-    @apply text-xs text-muted font-light truncate mr-2 max-w-[60%];
+  .menu-thumb {
+    @apply relative flex-none rounded-md overflow-hidden bg-background-soft flex items-center justify-center;
   }
-  .price-row-value {
-    @apply text-xs text-foreground font-light tabular-nums whitespace-nowrap;
+  .menu-row-name {
+    @apply font-serif text-base leading-snug text-foreground;
   }
-  .menu-card-image {
-    @apply object-cover cursor-zoom-in group-hover:scale-105 transition-transform duration-700 ease-out;
+  .menu-row-button {
+    @apply text-left group-hover:text-shibu-aka transition-colors after:absolute after:inset-0 after:content-[''];
   }
-  .menu-rail-arrow {
-    @apply hidden md:flex absolute top-[6.5rem] -translate-y-1/2 z-10 w-10 h-10 items-center justify-center rounded-full bg-background/90 text-kasshoku border border-kasshoku/15 shadow-[0_4px_16px_-6px_rgba(91,58,41,0.35)] hover:text-shibu-aka transition-opacity duration-300;
+  .menu-row-desc {
+    @apply mt-1 text-[13px] leading-normal text-foreground-soft;
   }
-  .menu-card-more {
-    @apply inline-flex items-center gap-1 text-shibu-aka text-xs mt-1.5 hover:text-shibu-aka-deep transition-colors;
+  .menu-tag-diet {
+    @apply font-medium text-[#48652F];
+  }
+  .menu-context {
+    @apply flex-none inline-flex items-center gap-1.5 min-h-9 text-[13px] text-foreground-soft hover:text-shibu-aka transition-colors;
+  }
+  .menu-sheet {
+    @apply w-full max-w-none max-h-[88dvh] mt-auto overflow-y-auto overscroll-contain rounded-t-xl bg-background text-foreground md:m-auto md:max-w-lg md:rounded-lg;
+  }
+  .menu-sheet::backdrop {
+    background: rgba(31, 26, 20, 0.6);
+  }
+  .menu-sheet[open] {
+    animation: menu-sheet-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .menu-sheet-close {
+    @apply m-3 w-11 h-11 flex-none flex items-center justify-center rounded-full bg-background text-foreground shadow-[0_2px_10px_rgba(31,26,20,0.25)];
   }
 }
 
-@keyframes menu-rail-hint {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(3px); }
+@keyframes menu-sheet-in {
+  from { opacity: 0; transform: translateY(24px); }
 }
-.menu-rail-hint {
-  animation: menu-rail-hint 1.2s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .menu-rail-hint { animation: none; }
+/* 詳細シートを開いている間は背後のページをスクロールさせない */
+html:has(.menu-sheet[open]) {
+  overflow: hidden;
 }

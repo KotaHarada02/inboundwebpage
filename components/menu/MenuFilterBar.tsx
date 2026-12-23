@@ -1,51 +1,58 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { useEffect, useRef } from 'react';
 import type { TimeSlot } from '@/domain/types';
-import { TIME_SLOTS } from '@/lib/menuFormat';
-
-export { TIME_SLOTS };
-
-/** 今まさに営業中の時間帯（営業時間外なら null） */
-export function getOpenTimeSlot(now: Date = new Date()): TimeSlot | null {
-  const day = now.getDay();
-  const t = now.getHours() * 60 + now.getMinutes();
-  if (day === 1 || day === 2) return null; // 月・火 定休
-  if (t >= 690 && t < 870) return 'Lunch';
-  if (t >= 870 && t < 1050) return 'Sunset';
-  if (t >= 1050 && t < 1320) return 'Dinner';
-  if ([3, 4, 5, 6].includes(day) && t >= 1320 && t < 1410) return 'Midnight';
-  return null;
-}
+import { DIETS, TIME_SLOTS, type Diet } from '@/lib/menuFormat';
 
 export interface MenuFilterBarProps {
   activeTime: TimeSlot;
   onSelectTime: (slot: TimeSlot) => void;
   openSlot: TimeSlot | null;
+  diet: Diet | null;
+  onSelectDiet: (diet: Diet | null) => void;
   sections: { id: string; label: string }[];
   activeSection: string | null;
   onSelectSection: (id: string) => void;
 }
 
+const DIET_CHOICES: { value: Diet | null; label: string }[] = [
+  { value: null, label: 'All' },
+  ...(Object.keys(DIETS) as Diet[]).map((value) => ({ value, label: DIETS[value] })),
+];
+
 export function MenuFilterBar({
   activeTime,
   onSelectTime,
   openSlot,
+  diet,
+  onSelectDiet,
   sections,
   activeSection,
   onSelectSection,
 }: MenuFilterBarProps) {
+  const navRef = useRef<HTMLDivElement>(null);
+
+  // 幅が足りず横スクロールになる端末でも、現在のセクション名が見えるようにする
+  useEffect(() => {
+    const nav = navRef.current;
+    const button = nav?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!nav || !button) return;
+    nav.scrollTo({
+      left: button.offsetLeft - (nav.clientWidth - button.offsetWidth) / 2,
+      behavior: 'smooth',
+    });
+  }, [activeSection]);
+
   return (
     <>
-      {/* 時間帯の切り替え：横スクロールさせず、4 つを 1 行に並べる */}
-      <div className="relative z-10 max-w-4xl mx-auto px-4">
-        <p className="mb-2 text-center text-[11px] tracking-[0.25em] uppercase text-muted">
-          Menu changes by time of day
+      <div id="menu-filters" className="relative z-10 max-w-4xl mx-auto px-4 scroll-mt-24 md:scroll-mt-28">
+        <p id="menu-time-label" className="mb-2 text-sm text-foreground-soft">
+          The menu changes by time of day
         </p>
         <div
-          role="tablist"
-          aria-label="Service time"
-          className="grid grid-cols-4 gap-1 p-1 rounded-md bg-kasshoku-deep shadow-[0_4px_20px_-8px_rgba(31,26,20,0.5)]"
+          role="group"
+          aria-labelledby="menu-time-label"
+          className="grid grid-cols-4 gap-1 p-1 rounded-md bg-kasshoku-deep"
         >
           {(Object.keys(TIME_SLOTS) as TimeSlot[]).map((slot) => {
             const active = slot === activeTime;
@@ -54,39 +61,45 @@ export function MenuFilterBar({
               <button
                 key={slot}
                 type="button"
-                role="tab"
-                aria-selected={active}
+                aria-pressed={active}
                 onClick={() => onSelectTime(slot)}
-                className={`relative flex flex-col items-center justify-center rounded-sm px-1 py-2 transition-colors duration-300 ${
-                  active
-                    ? 'bg-shibu-aka text-washi shadow-[0_4px_12px_-4px_rgba(178,58,43,0.6)]'
-                    : 'text-kohaku-soft/80 hover:text-kohaku-soft hover:bg-washi/5'
+                className={`relative flex flex-col items-center justify-center rounded-sm px-0.5 py-2 transition-colors ${
+                  active ? 'bg-shibu-aka text-washi' : 'text-washi/85 hover:bg-washi/10'
                 }`}
               >
-                <span className="text-[13px] sm:text-sm leading-tight whitespace-nowrap">
-                  {info.label}
-                </span>
-                <span
-                  className={`mt-0.5 text-[10px] sm:text-[11px] leading-tight tabular-nums whitespace-nowrap ${
-                    active ? 'text-washi/85' : 'text-kohaku-soft/55'
-                  }`}
-                >
+                <span className="text-sm leading-tight whitespace-nowrap">{info.label}</span>
+                <span className="mt-0.5 text-[11px] sm:text-xs leading-tight tracking-tight tabular-nums whitespace-nowrap">
                   {info.hours}
                 </span>
                 {info.note && (
-                  <span
-                    className={`text-[9px] sm:text-[10px] leading-tight whitespace-nowrap ${
-                      active ? 'text-washi/70' : 'text-kohaku-soft/45'
-                    }`}
-                  >
-                    {info.note}
-                  </span>
+                  <span className="text-[11px] leading-tight whitespace-nowrap">{info.note}</span>
                 )}
                 {openSlot === slot && (
-                  <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 rounded-full bg-kohaku px-1.5 py-px text-[9px] leading-tight text-kasshoku-deep font-medium whitespace-nowrap">
+                  <span className="absolute -top-2 left-1/2 -translate-x-1/2 rounded-full bg-kohaku-soft px-1.5 py-px text-[11px] leading-tight text-kasshoku-deep font-medium whitespace-nowrap">
                     Open now
                   </span>
                 )}
+              </button>
+            );
+          })}
+        </div>
+
+        <div role="group" aria-label="Dietary filter" className="mt-3 flex flex-wrap gap-1.5">
+          {DIET_CHOICES.map(({ value, label }) => {
+            const active = value === diet;
+            return (
+              <button
+                key={label}
+                type="button"
+                aria-pressed={active}
+                onClick={() => onSelectDiet(value)}
+                className={`min-h-9 px-3 rounded-full border text-[13px] whitespace-nowrap transition-colors ${
+                  active
+                    ? 'bg-kasshoku-deep text-washi border-kasshoku-deep'
+                    : 'bg-background text-foreground-soft border-kasshoku/25 hover:border-kasshoku'
+                }`}
+              >
+                {label}
               </button>
             );
           })}
@@ -96,32 +109,30 @@ export function MenuFilterBar({
       {/* セクションナビ：サイトのヘッダー（h-16 / md:h-20）の直下に固定 */}
       <nav
         aria-label="Menu sections"
-        className="sticky top-16 md:top-20 z-20 mt-6 bg-background/95 backdrop-blur-md border-y border-kasshoku/10 shadow-[0_4px_16px_-8px_rgba(91,58,41,0.15)] py-2.5"
+        className="sticky top-16 md:top-20 z-20 mt-4 bg-background border-y border-kasshoku/10"
       >
-        <div className="max-w-4xl mx-auto px-4">
-          <div className="flex justify-start overflow-x-auto no-scrollbar gap-1">
-            {sections.map((sec) => (
+        <div
+          ref={navRef}
+          className="relative max-w-4xl mx-auto px-2.5 md:px-1 flex min-[380px]:gap-1 md:gap-2 overflow-x-auto no-scrollbar"
+        >
+          {sections.map((sec) => {
+            const active = activeSection === sec.id;
+            return (
               <button
                 key={sec.id}
                 type="button"
+                aria-current={active ? 'true' : undefined}
                 onClick={() => onSelectSection(sec.id)}
-                className={`relative px-3 py-1.5 text-sm font-light rounded-sm transition-all duration-200 whitespace-nowrap ${
-                  activeSection === sec.id
-                    ? 'text-shibu-aka'
-                    : 'text-foreground-soft hover:text-shibu-aka'
+                className={`flex-none min-h-11 px-1.5 md:px-3 text-[13px] md:text-sm whitespace-nowrap border-b-2 transition-colors ${
+                  active
+                    ? 'text-shibu-aka border-shibu-aka'
+                    : 'text-foreground-soft border-transparent hover:text-shibu-aka'
                 }`}
               >
                 {sec.label}
-                {activeSection === sec.id && (
-                  <motion.div
-                    layoutId="activeCategory"
-                    className="absolute bottom-0 left-0 w-full h-0.5 bg-shibu-aka"
-                    transition={{ type: 'spring', bounce: 0.2, duration: 0.5 }}
-                  />
-                )}
               </button>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </nav>
     </>

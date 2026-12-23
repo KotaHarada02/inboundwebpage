@@ -1,49 +1,24 @@
 'use client';
 
 import type { MenuItem } from '@/domain/types';
-import { Badge } from '@/components/ui/Badge';
-import { formatYenAmount } from '@/lib/menuFormat';
+import { formatYenAmount, getPriceOptions } from '@/lib/menuFormat';
 
 export { formatYenAmount };
 
-export function PriceBadge({ priceYen }: { priceYen: MenuItem['priceYen'] }) {
-  if (typeof priceYen === 'number') {
-    return <Badge variant="price">{formatYenAmount(priceYen)}</Badge>;
-  }
-
-  const values = Object.values(priceYen as Record<string, number>).filter(
-    (v): v is number => typeof v === 'number' && !Number.isNaN(v)
-  );
-  if (values.length === 0) return null;
-
-  const minPrice = Math.min(...values);
-  return <Badge variant="price">{formatYenAmount(minPrice)}〜</Badge>;
-}
-
-export function PriceBreakdownTable({
-  priceYen,
-}: {
-  priceYen: MenuItem['priceYen'];
-}) {
-  if (typeof priceYen !== 'object' || priceYen === null) return null;
-
-  const entries = Object.entries(priceYen as Record<string, number>).filter(
-    ([, price]) => typeof price === 'number' && !Number.isNaN(price)
-  );
-  if (entries.length === 0) return null;
+export function PriceBreakdownTable({ priceYen }: { priceYen: MenuItem['priceYen'] }) {
+  const options = getPriceOptions(priceYen);
+  if (options.length === 0) return null;
 
   return (
-    <div className="mb-3 border-t border-kasshoku/10 pt-2 mt-1">
-      {entries.map(([size, price]) => (
-        <div key={size} className="price-row">
-          <span className="price-row-label">
-            {size}
+    <ul className="mt-3 divide-y divide-kasshoku/10 border-y border-kasshoku/10">
+      {options.map((o) => (
+        <li key={o.key} className="flex justify-between gap-4 py-2 text-[15px]">
+          <span className="text-foreground-soft">{o.label}</span>
+          <span className="text-foreground tabular-nums whitespace-nowrap">
+            {formatYenAmount(o.price)}
           </span>
-          <span className="price-row-value">
-            {formatYenAmount(price)}
-          </span>
-        </div>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
