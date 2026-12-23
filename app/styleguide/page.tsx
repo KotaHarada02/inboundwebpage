@@ -5,8 +5,8 @@ import { Button, ButtonLink } from '@/components/ui/Button';
 import { Badge, DietaryBadge } from '@/components/ui/Badge';
 import { Card } from '@/components/ui/Card';
 import { SectionHeader } from '@/components/ui/SectionHeader';
-import { MenuItemCard } from '@/components/menu/MenuItemCard';
-import { PriceBadge, PriceBreakdownTable } from '@/components/menu/PriceDisplay';
+import { MenuPhotoList } from '@/components/menu/MenuPhotoList';
+import { PriceBreakdownTable } from '@/components/menu/PriceDisplay';
 import type { MenuItem } from '@/domain/types';
 
 const SAMPLE_RAMEN_ITEM: MenuItem = {
@@ -148,7 +148,6 @@ export default function StyleguidePage() {
                     <Badge variant="allergen">soy</Badge>
                     <Badge variant="allergen">wheat</Badge>
                     <Badge variant="category">Sake</Badge>
-                    <PriceBadge priceYen={SAMPLE_RAMEN_ITEM.priceYen} />
                   </div>
                 </Card.Body>
               </Card.Root>
@@ -162,15 +161,12 @@ export default function StyleguidePage() {
             </div>
           </section>
 
-          {/* 4. MenuItemCard (Horizontal Scroll Card Component) */}
+          {/* 4. MenuPhotoList */}
           <section className="space-y-6">
             <h2 className="font-serif text-2xl font-light text-foreground border-b border-kasshoku/15 pb-3">
-              4. MenuItemCard (Horizontal Snap-Scroll Cards)
+              4. MenuPhotoList
             </h2>
-            <div className="flex overflow-x-auto pb-6 gap-5 snap-x snap-mandatory">
-              <MenuItemCard item={SAMPLE_RAMEN_ITEM} index={0} />
-              <MenuItemCard item={SAMPLE_VEGAN_ITEM} index={1} />
-            </div>
+            <MenuPhotoList items={[SAMPLE_RAMEN_ITEM, SAMPLE_VEGAN_ITEM]} onSelect={() => {}} />
           </section>
         </div>
       </div>
