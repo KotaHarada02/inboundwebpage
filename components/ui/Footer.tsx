@@ -91,10 +91,10 @@ export function Footer() {
               {[
                 { href: '/', label: 'Home' },
                 { href: '/menu', label: 'Menu' },
+                { href: '/miso-ramen-osaka', label: 'Miso Ramen Osaka' },
                 { href: '/food-and-drinks', label: 'Food & Drinks' },
                 { href: '/events', label: 'Events' },
                 { href: '/access', label: 'Access' },
-                { href: '/#faq', label: 'FAQ' },
                 { href: '/vegan-ramen-osaka', label: 'Vegan Ramen' },
                 { href: '/ramen-near-itami-airport', label: 'From Itami Airport' },
               ].map((item) => (
@@ -108,6 +108,26 @@ export function Footer() {
                 </li>
               ))}
             </ul>
+            <p className="font-serif text-xs uppercase tracking-[0.3em] text-kohaku-soft mt-6 mb-2">
+              Languages
+            </p>
+            <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-washi/75">
+              {[
+                { href: '/', label: 'English' },
+                { href: '/ja', label: '日本語' },
+                { href: '/zh-tw', label: '繁體中文' },
+                { href: '/zh-cn', label: '简体中文' },
+                { href: '/ko', label: '한국어' },
+              ].map((lang) => (
+                <Link
+                  key={lang.href}
+                  href={lang.href}
+                  className="link-underline hover:text-kohaku transition-colors"
+                >
+                  {lang.label}
+                </Link>
+              ))}
+            </div>
           </nav>
         </div>
 

@@ -6,7 +6,7 @@ import { buildPageMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildPageMetadata({
   title: 'Events & Guest Rewards — Hotarugaike, Osaka',
   description:
-    'Visit Mitsukabose in Hotarugaike, Osaka for dine-in guest rewards: mention our website for a free sticker, or share a Google Maps review for a miso sample.',
+    'Visit Mitsukabose in Hotarugaike, Osaka and mention our website during your dine-in visit to receive a complimentary Mitsukabose sticker.',
   path: '/events',
   ogTitle: 'Events & Guest Rewards — Hotarugaike, Osaka | Mitsukabose',
 });

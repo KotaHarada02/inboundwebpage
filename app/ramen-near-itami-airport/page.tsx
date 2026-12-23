@@ -180,6 +180,7 @@ export default function RamenNearItamiAirportPage() {
             links={[
               { href: '/access', label: 'Access & hours' },
               { href: '/menu', label: 'See the full menu' },
+              { href: '/miso-ramen-osaka', label: 'Miso ramen in Osaka' },
             ]}
           />
         </div>

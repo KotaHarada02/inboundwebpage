@@ -11,7 +11,7 @@
 - Reservations: Walk-in only (no reservation required).
 - Luggage: Suitcases welcome; there is space to keep luggage while dining.
 - Payment: Cash (JPY), major credit cards, IC cards (ICOCA, Suica, PASMO), and QR code payments.
-- Languages: Full English menu with ingredient and allergen tags available online and in-store.
+- Languages: Full English menu with ingredient and allergen tags available online and in-store, plus guides in Japanese, Traditional Chinese, Simplified Chinese, and Korean.
 
 ## Hours
 
@@ -23,6 +23,7 @@
 
 - **White Miso Ramen**: Our original mild white-miso broth enriched with Japanese dashi, pork chashu, chicken meatballs, and sweet onions. Kids size available.
 - **Red Miso Ramen & Spicy Miso Ramen**: Rich aged red-miso blend and spicy miso variations.
+- **TOYONO Ramen**: Built on handcrafted Kaachan Miso from Toyono Town in northern Osaka; optional asari clams and butter.
 - **Vegan Tantanmen (Dinner)**: 100% plant-based sesame-chili broth crafted with shiitake mushrooms, kombu seaweed, soy milk, Akishika sake kasu (sake lees), Toyono Kāchan Miso, rice noodles, and pea-protein meat miso.
 - **Vegetable Miso Ramen (Lunch & Dinner)**: Vegan white-miso vegetable potage topped with seasonal vegetables; gluten-free noodles available upon request.
 - **Orizé Brewing Craft Beer (Gluten-Free)**: World-first rice-koji craft beers brewed without barley malt (including Orizé Malt Pale Ale, Japanese White No.9, Black Head IPA, Parallel IPA, and Oryzae Golden Ale).
@@ -33,11 +34,16 @@
 
 - [Home](https://www.mitsukabose.jp/): Restaurant story, fermentation philosophy, access overview, and visitor FAQ.
 - [Menu](https://www.mitsukabose.jp/menu): Full time-slot menu (Lunch, Sunset, Dinner, Late Night) with JPY prices, ingredients, dietary tags, and allergens.
+- [Miso Ramen in Osaka](https://www.mitsukabose.jp/miso-ramen-osaka): Guide to Mitsukabose's fermented miso ramen lineup, craft drink pairings, and access from Osaka-Umeda and Itami Airport.
 - [Food & Drinks](https://www.mitsukabose.jp/food-and-drinks): Curated showcase of Minoh Beer, Orizé Brewing, Akishika Sake, and Mitsukabose miso ramen.
 - [Access & Hours](https://www.mitsukabose.jp/access): Directions from Itami Airport (ITM) and Hotarugaike Station, entrance guide, hours, and Google Map.
-- [Events & Guest Rewards](https://www.mitsukabose.jp/events): Dine-in guest rewards (website visit sticker and Google review miso sample).
+- [Events & Guest Rewards](https://www.mitsukabose.jp/events): Dine-in website visit sticker and community feedback links.
 - [Vegan Ramen in Osaka](https://www.mitsukabose.jp/vegan-ramen-osaka): Vegan Tantanmen and Vegetable Miso Ramen details, gluten-free noodles, vegan sides, gluten-free Orizé beers, and allergy notes.
 - [Ramen near Itami Airport](https://www.mitsukabose.jp/ramen-near-itami-airport): Step-by-step route from Osaka Itami Airport (ITM) by monorail, timing tips around flights, and what to order.
+- [日本語ガイド (大阪の味噌ラーメン)](https://www.mitsukabose.jp/ja): Japanese guide to Osaka miso ramen, vegan bowls, craft beer, and access from Umeda & Itami Airport.
+- [繁體中文指南 (大阪味噌拉麵)](https://www.mitsukabose.jp/zh-tw): Traditional Chinese guide for travelers from Taiwan and Hong Kong.
+- [简体中文指南 (大阪味噌拉面)](https://www.mitsukabose.jp/zh-cn): Simplified Chinese guide for travelers visiting Osaka and Itami Airport.
+- [한국어 가이드 (오사카 미소라멘)](https://www.mitsukabose.jp/ko): Korean guide to Mitsukabose miso ramen, vegan options, and access.
 
 ## Links
 

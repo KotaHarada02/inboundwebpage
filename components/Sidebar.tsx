@@ -9,9 +9,18 @@ import { useSidebar } from '@/contexts/use-sidebar';
 const navigationItems = [
   { name: 'Home', href: '/', ja: 'ホーム' },
   { name: 'Menu', href: '/menu', ja: 'メニュー' },
+  { name: 'Miso Ramen Osaka', href: '/miso-ramen-osaka', ja: '大阪の味噌ラーメン' },
   { name: 'Food & Drinks', href: '/food-and-drinks', ja: '料理と飲み物' },
   { name: 'Events', href: '/events', ja: 'イベント' },
   { name: 'Access', href: '/access', ja: 'アクセス' },
+] as const;
+
+const languageItems = [
+  { href: '/', label: 'EN' },
+  { href: '/ja', label: '日本語' },
+  { href: '/zh-tw', label: '繁體中文' },
+  { href: '/zh-cn', label: '简体中文' },
+  { href: '/ko', label: '한국어' },
 ] as const;
 
 export default function Sidebar() {
@@ -112,9 +121,32 @@ export default function Sidebar() {
                 </ul>
               </nav>
 
-              <div className="px-6 py-6 border-t border-kasshoku/10 text-xs text-muted">
-                <p>2F Airport Center Bldg., Hotarugaike</p>
-                <p>Toyonaka, Osaka</p>
+              <div className="px-6 py-5 border-t border-kasshoku/10 space-y-4">
+                <div>
+                  <p className="text-[10px] tracking-[0.3em] text-muted uppercase mb-2">
+                    Languages
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {languageItems.map((lang) => (
+                      <Link
+                        key={lang.href}
+                        href={lang.href}
+                        onClick={close}
+                        className={`px-2.5 py-1 text-xs rounded border transition-colors ${
+                          pathname === lang.href
+                            ? 'bg-shibu-aka text-washi border-shibu-aka'
+                            : 'border-kasshoku/15 text-foreground-soft hover:text-shibu-aka'
+                        }`}
+                      >
+                        {lang.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+                <div className="text-xs text-muted">
+                  <p>2F Airport Center Bldg., Hotarugaike</p>
+                  <p>Toyonaka, Osaka</p>
+                </div>
               </div>
             </div>
           </motion.aside>

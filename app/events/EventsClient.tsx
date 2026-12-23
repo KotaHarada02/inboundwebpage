@@ -69,9 +69,8 @@ export default function EventsClient() {
               Special Thank You Events
             </h2>
             <p className="text-lg text-foreground-soft max-w-3xl mx-auto leading-relaxed font-light">
-              We appreciate every customer who visits and takes the time to share their
-              experience. As a token of our gratitude, we offer two special rewards for your
-              support.
+              We appreciate every guest who visits our restaurant. Mention our website when you
+              dine in to receive a complimentary Mitsukabose sticker.
             </p>
           </motion.div>
         </motion.section>
@@ -140,7 +139,7 @@ export default function EventsClient() {
             </div>
           </motion.article>
 
-          {/* Google Review Event */}
+          {/* Community Feedback Card */}
           <motion.article variants={fadeIn} className="group">
             <div className="bg-background-soft/60 backdrop-blur-sm rounded-md overflow-hidden h-full border border-kasshoku/10 shadow-cinematic transition-transform duration-500 group-hover:-translate-y-1">
               <div className="h-1 bg-gradient-to-r from-kasshoku via-shibu-aka to-kohaku" />
@@ -151,30 +150,29 @@ export default function EventsClient() {
                   </div>
                   <div>
                     <h3 className="font-serif text-2xl font-light text-foreground">
-                      Google Review Reward
+                      Share Your Experience
                     </h3>
                     <p className="text-kohaku text-sm tracking-widest uppercase">
-                      Premium Miso
+                      Community Feedback
                     </p>
                   </div>
                 </div>
 
                 <div className="space-y-3 mb-8 text-foreground-soft leading-relaxed">
                   <p>
-                    Your feedback helps us improve and helps other customers discover our
-                    authentic miso ramen experience.
+                    Your honest feedback helps us improve and helps fellow travelers discover
+                    our fermented miso ramen, vegan bowls, and local Osaka craft drinks.
                   </p>
                   <p>
-                    Leave a review on Google Maps and show it to our staff to receive a special{' '}
-                    <span className="text-shibu-aka font-medium">premium miso sample</span> as
-                    our thank-you.
+                    If you enjoyed your meal, we&apos;d love to hear your thoughts on Google
+                    Maps or Instagram — completely optional and always appreciated.
                   </p>
                 </div>
 
                 <div className="bg-background rounded-sm p-6 border border-kasshoku/10">
                   <h4 className="font-serif text-foreground mb-3 flex items-center gap-2">
                     <MapPin size={18} className="text-shibu-aka" />
-                    How to Get Your Miso
+                    Connect With Us
                   </h4>
                   <ul className="space-y-2 text-foreground-soft text-sm">
                     <li className="flex items-start gap-2">
@@ -185,16 +183,23 @@ export default function EventsClient() {
                         rel="noopener noreferrer"
                         className="link-underline text-ai hover:text-shibu-aka transition-colors"
                       >
-                        Write a review on Google Maps
+                        Share an honest review on Google Maps
                       </Link>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-shibu-aka mt-1">·</span>
-                      Show your review to our staff
+                      <Link
+                        href="https://www.instagram.com/mitsukabose.official/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link-underline text-ai hover:text-shibu-aka transition-colors"
+                      >
+                        Tag @mitsukabose.official on Instagram
+                      </Link>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-shibu-aka mt-1">·</span>
-                      Receive your premium miso sample
+                      Ask our staff anytime about our house-fermented miso and seasonal pours
                     </li>
                   </ul>
                 </div>
@@ -215,12 +220,11 @@ export default function EventsClient() {
             Terms &amp; Conditions
           </h3>
           <div className="max-w-3xl mx-auto space-y-3 text-foreground-soft text-sm leading-relaxed">
-            <p>· One reward per customer per visit. Rewards are subject to availability.</p>
-            <p>· Google reviews must be genuine and posted from your personal account.</p>
-            <p>· These promotions are valid for dine-in customers only.</p>
+            <p>· One sticker per customer per visit, subject to availability.</p>
+            <p>· Valid for dine-in customers only. No review or social post is required to receive a sticker.</p>
             <p>
-              · Mitsukabose reserves the right to modify or discontinue these promotions at
-              any time.
+              · Mitsukabose reserves the right to modify or discontinue this promotion at any
+              time.
             </p>
           </div>
         </motion.section>

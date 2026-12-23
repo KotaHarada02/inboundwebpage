@@ -15,11 +15,19 @@ export function RestaurantJsonLd() {
     ],
     telephone: siteConfig.telephone,
     priceRange: '¥¥',
-    servesCuisine: ['Miso Ramen', 'Ramen', 'Japanese', 'Vegan Ramen', 'Fermentation Cuisine'],
+    servesCuisine: [
+      'Miso Ramen',
+      'Osaka Miso Ramen',
+      '味噌ラーメン',
+      'Ramen',
+      'Japanese',
+      'Vegan Ramen',
+      'Fermentation Cuisine',
+    ],
     acceptsReservations: false,
     publicAccess: true,
     smokingAllowed: false,
-    inLanguage: ['en', 'ja'],
+    inLanguage: ['en', 'ja', 'zh-Hant', 'zh-Hans', 'ko'],
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Airport Center Building 2F, 1-6-5 Hotarugaike Higashimachi',
@@ -59,11 +67,12 @@ export function RestaurantJsonLd() {
       'https://www.instagram.com/mitsukabose.official/',
       'https://x.com/mitsukabose',
       'https://maps.app.goo.gl/HWZm8vedVNUbZzjt5',
+      'https://www.happycow.net/reviews/mitsukabozuhonten-osaka-325185',
     ],
     hasMenu: `${siteConfig.url}/menu`,
     paymentAccepted: 'Cash, Credit Card, IC Card, QR Code',
     currenciesAccepted: 'JPY',
-    knowsLanguage: ['en', 'ja'],
+    knowsLanguage: ['en', 'ja', 'zh-Hant', 'zh-Hans', 'ko'],
   };
 
   const website = {
@@ -73,7 +82,7 @@ export function RestaurantJsonLd() {
     url: siteConfig.url,
     name: siteConfig.name,
     description: siteConfig.description,
-    inLanguage: 'en',
+    inLanguage: ['en', 'ja', 'zh-Hant', 'zh-Hans', 'ko'],
     publisher: { '@id': `${siteConfig.url}/#restaurant` },
   };
 

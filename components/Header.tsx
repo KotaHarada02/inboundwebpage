@@ -15,6 +15,13 @@ const NAV_ITEMS = [
   { href: '/access', label: 'Access' },
 ] as const;
 
+const LANG_ITEMS = [
+  { href: '/ja', label: '日本語' },
+  { href: '/zh-tw', label: '繁中' },
+  { href: '/zh-cn', label: '简中' },
+  { href: '/ko', label: '한국어' },
+] as const;
+
 export default function Header() {
   const pathname = usePathname();
   const { isOpen, toggle } = useSidebar();
@@ -95,28 +102,46 @@ export default function Header() {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden lg:flex items-center gap-1" aria-label="Main">
-            {NAV_ITEMS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`relative px-4 py-2 text-sm tracking-wide transition-colors ${
-                  isActive(item.href)
-                    ? 'text-shibu-aka'
-                    : 'text-foreground-soft hover:text-shibu-aka'
-                }`}
-              >
-                {item.label}
-                {isActive(item.href) && (
-                  <motion.span
-                    layoutId="headerActive"
-                    className="absolute left-3 right-3 -bottom-0.5 h-px bg-shibu-aka"
-                    transition={{ type: 'spring', bounce: 0.18, duration: 0.6 }}
-                  />
-                )}
-              </Link>
-            ))}
-          </nav>
+          <div className="hidden lg:flex items-center gap-4">
+            <nav className="flex items-center gap-1" aria-label="Main">
+              {NAV_ITEMS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`relative px-3.5 py-2 text-sm tracking-wide transition-colors ${
+                    isActive(item.href)
+                      ? 'text-shibu-aka'
+                      : 'text-foreground-soft hover:text-shibu-aka'
+                  }`}
+                >
+                  {item.label}
+                  {isActive(item.href) && (
+                    <motion.span
+                      layoutId="headerActive"
+                      className="absolute left-3 right-3 -bottom-0.5 h-px bg-shibu-aka"
+                      transition={{ type: 'spring', bounce: 0.18, duration: 0.6 }}
+                    />
+                  )}
+                </Link>
+              ))}
+            </nav>
+            <div className="h-4 w-px bg-kasshoku/20" aria-hidden="true" />
+            <nav className="flex items-center gap-1.5 text-xs" aria-label="Languages">
+              {LANG_ITEMS.map((lang) => (
+                <Link
+                  key={lang.href}
+                  href={lang.href}
+                  className={`px-2 py-1 rounded transition-colors ${
+                    pathname === lang.href
+                      ? 'bg-shibu-aka text-washi'
+                      : 'text-muted hover:text-shibu-aka'
+                  }`}
+                >
+                  {lang.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
 
           {/* Mobile spacer */}
           <div className="w-10 lg:hidden" aria-hidden="true" />

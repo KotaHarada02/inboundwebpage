@@ -193,6 +193,7 @@ export default function VeganRamenOsakaPage() {
           <GuideCta
             links={[
               { href: '/menu', label: 'See the full menu' },
+              { href: '/miso-ramen-osaka', label: 'Miso ramen in Osaka' },
               { href: '/access', label: 'Access & hours' },
             ]}
           />

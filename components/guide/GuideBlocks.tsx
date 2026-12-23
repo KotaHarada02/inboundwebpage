@@ -85,11 +85,53 @@ function priceLines(item: MenuItem, priceKeys?: string[]): Array<{ label: string
   return entries.map(([label, price]) => ({ label: labelMap[label] ?? label, price }));
 }
 
+const LANGUAGE_LINKS = [
+  { code: 'en', href: '/', label: 'English' },
+  { code: 'ja', href: '/ja', label: '日本語' },
+  { code: 'zh-tw', href: '/zh-tw', label: '繁體中文' },
+  { code: 'zh-cn', href: '/zh-cn', label: '简体中文' },
+  { code: 'ko', href: '/ko', label: '한국어' },
+] as const;
+
+export type GuideLocaleCode = (typeof LANGUAGE_LINKS)[number]['code'];
+
+/** Compact language bar rendered at the top of multilingual guide pages. */
+export function LanguageBar({ current }: { current: GuideLocaleCode }) {
+  return (
+    <nav
+      aria-label="Language"
+      className="relative z-10 pt-6 px-4 flex flex-wrap justify-center gap-2 text-xs"
+    >
+      {LANGUAGE_LINKS.map((lang) => {
+        const active = lang.code === current;
+        return (
+          <Link
+            key={lang.code}
+            href={lang.href}
+            aria-current={active ? 'page' : undefined}
+            className={`px-3 py-1.5 rounded-full border transition-colors ${
+              active
+                ? 'bg-shibu-aka text-washi border-shibu-aka'
+                : 'bg-background-soft/70 text-foreground-soft border-kasshoku/15 hover:border-shibu-aka/50 hover:text-shibu-aka'
+            }`}
+          >
+            {lang.label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
 /** Large feature card for a signature dish, driven by menu data so prices stay in sync. */
 export function DishFeature({
   item,
   title,
   priceKeys,
+  labels,
+  servedText,
+  allergiesText,
+  altText,
   children,
 }: {
   item: MenuItem;
@@ -97,17 +139,27 @@ export function DishFeature({
   title?: string;
   /** Only show these price variants (keys of priceYen). */
   priceKeys?: string[];
+  labels?: { price?: string; served?: string; contains?: string };
+  servedText?: string;
+  allergiesText?: string;
+  altText?: string;
   children?: ReactNode;
 }) {
   const prices = priceLines(item, priceKeys);
   const name = title ?? item.name;
+  const priceLabel = labels?.price ?? 'Price:';
+  const servedLabel = labels?.served ?? 'Served:';
+  const containsLabel = labels?.contains ?? 'Contains:';
+  const resolvedServed =
+    servedText ?? (item.availableAt && item.availableAt.length > 0 ? formatAvailability(item.availableAt) : '');
+  const resolvedAllergies = allergiesText ?? (item.allergies.length > 0 ? item.allergies.join(', ') : '');
 
   return (
     <article className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start bg-background-soft/60 backdrop-blur-sm rounded-md border border-kasshoku/10 p-5 md:p-8">
       <div className="relative w-full aspect-[3/2] rounded-sm overflow-hidden shadow-cinematic">
         <Image
           src={item.imageUrl}
-          alt={`${name} at Mitsukabose, Hotarugaike, Osaka`}
+          alt={altText ?? `${name} at Mitsukabose, Hotarugaike, Osaka`}
           fill
           className="object-cover"
           sizes="(max-width: 768px) 100vw, 480px"
@@ -117,23 +169,23 @@ export function DishFeature({
         <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-2">{name}</h3>
         <dl className="text-sm text-foreground-soft space-y-1 mb-4">
           <div className="flex flex-wrap gap-x-2">
-            <dt className="font-medium text-foreground">Price:</dt>
+            <dt className="font-medium text-foreground">{priceLabel}</dt>
             <dd className="tabular-nums">
               {prices
                 .map((p) => (p.label ? `${formatYenAmount(p.price)} (${p.label})` : formatYenAmount(p.price)))
                 .join(' / ')}
             </dd>
           </div>
-          {item.availableAt && item.availableAt.length > 0 && (
+          {resolvedServed && (
             <div className="flex flex-wrap gap-x-2">
-              <dt className="font-medium text-foreground">Served:</dt>
-              <dd>{formatAvailability(item.availableAt)}</dd>
+              <dt className="font-medium text-foreground">{servedLabel}</dt>
+              <dd>{resolvedServed}</dd>
             </div>
           )}
-          {item.allergies.length > 0 && (
+          {resolvedAllergies && (
             <div className="flex flex-wrap gap-x-2">
-              <dt className="font-medium text-foreground">Contains:</dt>
-              <dd>{item.allergies.join(', ')}</dd>
+              <dt className="font-medium text-foreground">{containsLabel}</dt>
+              <dd>{resolvedAllergies}</dd>
             </div>
           )}
         </dl>
@@ -167,7 +219,13 @@ export function DishRow({ item, note }: { item: MenuItem; note?: string }) {
   );
 }
 
-export function GuideFaq({ items }: { items: ReadonlyArray<FaqItem> }) {
+export function GuideFaq({
+  items,
+  heading = 'Frequently Asked Questions',
+}: {
+  items: ReadonlyArray<FaqItem>;
+  heading?: string;
+}) {
   return (
     <section aria-labelledby="guide-faq-heading" className="mb-20">
       <FaqJsonLd items={items} />
@@ -175,7 +233,7 @@ export function GuideFaq({ items }: { items: ReadonlyArray<FaqItem> }) {
         id="guide-faq-heading"
         className="font-serif text-3xl md:text-4xl font-light text-foreground tracking-wide text-center mb-10"
       >
-        Frequently Asked Questions
+        {heading}
       </h2>
       <div className="divide-y divide-kasshoku/10 border-y border-kasshoku/10">
         {items.map((item, idx) => (
@@ -200,12 +258,22 @@ export function GuideFaq({ items }: { items: ReadonlyArray<FaqItem> }) {
 }
 
 /** Closing call-to-action with internal links to the core pages. */
-export function GuideCta({ links }: { links: Array<{ href: string; label: string }> }) {
+export function GuideCta({
+  links,
+  heading = 'Plan your visit',
+  subtitle,
+  mapsLabel = 'Open in Google Maps',
+}: {
+  links: Array<{ href: string; label: string }>;
+  heading?: string;
+  subtitle?: string;
+  mapsLabel?: string;
+}) {
   return (
     <section className="text-center bg-background-soft/60 rounded-md border border-kasshoku/10 px-6 py-10">
-      <p className="font-serif text-2xl text-foreground mb-2">Plan your visit</p>
+      <p className="font-serif text-2xl text-foreground mb-2">{heading}</p>
       <p className="text-sm text-foreground-soft mb-6">
-        {siteConfig.contact.nearestStation}. Walk-in only — no reservation needed.
+        {subtitle ?? `${siteConfig.contact.nearestStation}. Walk-in only — no reservation needed.`}
       </p>
       <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3">
         {links.map((link) => (
@@ -223,7 +291,7 @@ export function GuideCta({ links }: { links: Array<{ href: string; label: string
           rel="noopener noreferrer"
           className="inline-flex justify-center px-5 py-2.5 bg-shibu-aka text-washi text-sm tracking-widest uppercase rounded-sm hover:bg-shibu-aka-deep transition-colors"
         >
-          Open in Google Maps
+          {mapsLabel}
         </Link>
       </div>
     </section>
