@@ -65,7 +65,7 @@
   {
     "id": "fermented-fries",
     "name": "Fermented Potato Fries",
-    "dietary": ["vegan"],
+    "dietary": [],
     "category": "Ippin",
     "imageUrl": "/images/menu/fermented-fries.jpg",
     "priceYen": 580,
