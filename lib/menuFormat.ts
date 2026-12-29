@@ -48,7 +48,7 @@ export interface PriceOption {
   price: number;
 }
 
-/** 基本のサイズ。あれば一覧の代表価格にし、内訳の先頭に置く */
+/** 基本のサイズ。内訳の先頭に置く */
 const BASE_KEYS = ['normal', 'single'];
 /** 追加・大盛りの後ろに回す、量を減らしたサイズ */
 const SMALLER_KEYS = ['half', 'kake', 'kids'];
@@ -104,11 +104,9 @@ export function matchesDiet(item: MenuItem, diet: Diet | null): boolean {
   return hasTag(item, diet) || (diet === 'vegetarian' && hasTag(item, 'vegan'));
 }
 
-/** 「ビーガン版は別価格」のように、食事制限に対応する価格が分かれている場合のそのオプション */
-function getDietOption(item: MenuItem, diet: Diet): PriceOption | undefined {
-  const options = getPriceOptions(item.priceYen);
-  const find = (d: Diet) => options.find((o) => o.key.toLowerCase().includes(d));
-  return find(diet) ?? (diet === 'vegetarian' ? find('vegan') : undefined);
+/** 「ビーガン版は別価格」のように、食事制限に対応する価格が分かれているか */
+function hasDietOption(item: MenuItem, diet: Diet): boolean {
+  return getPriceOptions(item.priceYen).some((o) => o.key.toLowerCase().includes(diet));
 }
 
 /**
@@ -120,7 +118,7 @@ export function getDietTags(item: MenuItem): string[] {
     .filter((diet) => hasTag(item, diet))
     // ビーガンならベジタリアンでもあるので重ねて出さない
     .filter((diet) => !(diet === 'vegetarian' && hasTag(item, 'vegan')));
-  return tags.map((diet) => (getDietOption(item, diet) ? `${DIETS[diet]} option` : DIETS[diet]));
+  return tags.map((diet) => (hasDietOption(item, diet) ? `${DIETS[diet]} option` : DIETS[diet]));
 }
 
 /** 食事制限以外のタグ（pork / spicy / seafood など） */
@@ -128,23 +126,4 @@ export function getOtherTags(item: MenuItem): string[] {
   return item.dietary
     .filter((d) => !(d.toLowerCase() in DIETS))
     .map((d) => d.charAt(0).toUpperCase() + d.slice(1));
-}
-
-/** 一覧に出す代表価格。絞り込み中は、その食事制限に対応する版の価格を出す */
-export function getHeadlinePrice(
-  item: MenuItem,
-  diet: Diet | null = null
-): { prefix?: string; amount: number; note?: string } | null {
-  if (typeof item.priceYen === 'number') return { amount: item.priceYen };
-  const options = getPriceOptions(item.priceYen);
-  if (options.length === 0) return null;
-
-  const dietOption = diet ? getDietOption(item, diet) : undefined;
-  if (dietOption) return { amount: dietOption.price, note: dietOption.label };
-
-  const others = options.length - 1;
-  const note = others > 0 ? `+${others} ${others === 1 ? 'option' : 'options'}` : undefined;
-  if (BASE_KEYS.includes(options[0].key)) return { amount: options[0].price, note };
-  const min = Math.min(...options.map((o) => o.price));
-  return { prefix: options.some((o) => o.price !== min) ? 'from' : undefined, amount: min };
 }

@@ -1,18 +1,17 @@
 'use client';
 
 import type { MenuItem, MenuCategory, TimeSlot } from '@/domain/types';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { SlidersHorizontal } from 'lucide-react';
 import { DecorativeBackground } from '@/components/ui/DecorativeBackground';
-import { MenuPhotoList } from '@/components/menu/MenuPhotoList';
-import { MenuList } from '@/components/menu/MenuList';
-import { MenuItemSheet } from '@/components/menu/MenuItemSheet';
+import { ImageLightbox } from '@/components/ui/ImageLightbox';
+import { MenuRail } from '@/components/menu/MenuRail';
 import { MenuFilterBar } from '@/components/menu/MenuFilterBar';
 import { MenuJsonLd } from '@/components/seo/MenuJsonLd';
 import { DIETS, TIME_SLOTS, getOpenTimeSlot, matchesDiet, type Diet } from '@/lib/menuFormat';
 
-type SectionLayout = 'photos' | 'photos-compact' | 'list' | 'tabs';
+type SectionLayout = 'photo' | 'compact' | 'tabs';
 
 interface MenuSection {
   id: string;
@@ -34,7 +33,7 @@ const SECTIONS: MenuSection[] = [
     ja: 'ラーメン',
     description: 'Miso ramen built on our own fermented miso, from mild white to rich red and spicy.',
     categories: ['Ramen'],
-    layout: 'photos',
+    layout: 'photo',
   },
   {
     id: 'drinks',
@@ -52,7 +51,7 @@ const SECTIONS: MenuSection[] = [
     ja: '替え玉・ご飯',
     description: 'Extra noodles for your leftover soup, and rice to finish the bowl.',
     categories: ['Kaedama', 'Rice'],
-    layout: 'list',
+    layout: 'compact',
   },
   {
     id: 'small-plates',
@@ -61,7 +60,7 @@ const SECTIONS: MenuSection[] = [
     ja: '一品料理',
     description: 'Seasonal and fermented small plates. Perfect with drinks or ramen.',
     categories: ['Ippin'],
-    layout: 'photos-compact',
+    layout: 'photo',
   },
   {
     id: 'dessert',
@@ -70,7 +69,7 @@ const SECTIONS: MenuSection[] = [
     ja: '甘味',
     description: 'Icecrine, cheesecake, and house-roasted coffee.',
     categories: ['Dessert'],
-    layout: 'list',
+    layout: 'compact',
   },
 ];
 
@@ -99,8 +98,7 @@ export default function MenuClient({
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const [drinkTab, setDrinkTab] = useState<MenuCategory>('Beer');
   const [diet, setDiet] = useState<Diet | null>(null);
-  const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null);
-  const closeSheet = useCallback(() => setSelectedItem(null), []);
+  const [photoItem, setPhotoItem] = useState<MenuItem | null>(null);
 
   // 事前描画した HTML とのずれを避けるため、最初は必ず Dinner で描画し、
   // 営業中ならマウント後にその時間帯へ切り替える
@@ -205,16 +203,6 @@ export default function MenuClient({
     document.getElementById('menu-filters')?.scrollIntoView({ behavior: 'smooth' });
 
   const renderSectionBody = (sec: MenuSection): ReactNode => {
-    if (sec.layout === 'photos' || sec.layout === 'photos-compact') {
-      return (
-        <MenuPhotoList
-          items={itemsOf(sec.categories)}
-          diet={diet}
-          compact={sec.layout === 'photos-compact'}
-          onSelect={setSelectedItem}
-        />
-      );
-    }
     if (sec.layout === 'tabs') {
       return (
         <>
@@ -237,12 +225,23 @@ export default function MenuClient({
             ))}
           </div>
           {currentDrinkTab && (
-            <MenuList items={grouped[currentDrinkTab] ?? []} onSelect={setSelectedItem} />
+            <MenuRail
+              key={currentDrinkTab}
+              items={grouped[currentDrinkTab] ?? []}
+              variant="compact"
+              onSelectImage={setPhotoItem}
+            />
           )}
         </>
       );
     }
-    return <MenuList items={itemsOf(sec.categories)} onSelect={setSelectedItem} />;
+    return (
+      <MenuRail
+        items={itemsOf(sec.categories)}
+        variant={sec.layout}
+        onSelectImage={setPhotoItem}
+      />
+    );
   };
 
   return (
@@ -254,7 +253,11 @@ export default function MenuClient({
       <div className="min-h-screen bg-background">
         <DecorativeBackground />
 
-        <MenuItemSheet item={selectedItem} onClose={closeSheet} />
+        <ImageLightbox
+          src={photoItem?.imageUrl ?? null}
+          alt={photoItem?.name}
+          onClose={() => setPhotoItem(null)}
+        />
 
         <header className="relative z-10 pt-5 md:pt-12 pb-6 md:pb-8 px-4">
           <div className="max-w-4xl mx-auto">
@@ -283,18 +286,22 @@ export default function MenuClient({
 
         {/* 背景の線が文字に重ならないよう、本文の下は無地にする */}
         <div className="relative z-10 max-w-4xl mx-auto px-4 py-6 md:py-10 bg-background">
+          <p className="mb-5 text-sm text-foreground-soft">
+            If you have an allergy, please tell our staff before ordering. Dishes without an
+            allergen list may still contain allergens.
+          </p>
+
           {specials.length > 0 && (
-            <section
-              id="section-specials"
-              className="mb-10 scroll-mt-32 md:scroll-mt-36 rounded-md bg-background-soft/70 px-4 pt-4 pb-2 md:px-6"
-            >
+            <section id="section-specials" className="mb-9 md:mb-14 scroll-mt-32 md:scroll-mt-36">
               <div className="mb-3 flex items-baseline justify-between gap-3">
-                <h2 className="font-serif text-xl text-foreground">{SPECIALS_LABEL[activeTime]}</h2>
+                <h2 className="font-serif text-2xl md:text-3xl text-foreground">
+                  {SPECIALS_LABEL[activeTime]}
+                </h2>
                 <span className="text-[13px] text-foreground-soft tabular-nums whitespace-nowrap">
                   {TIME_SLOTS[activeTime].hours}
                 </span>
               </div>
-              <MenuList items={specials} onSelect={setSelectedItem} showDescription />
+              <MenuRail items={specials} variant="compact" onSelectImage={setPhotoItem} />
             </section>
           )}
 
@@ -318,7 +325,7 @@ export default function MenuClient({
             <section
               id={`section-${sec.id}`}
               key={sec.id}
-              className="mb-12 md:mb-16 scroll-mt-32 md:scroll-mt-36"
+              className="mb-9 md:mb-14 scroll-mt-32 md:scroll-mt-36"
             >
               <div className="flex items-baseline justify-between gap-3">
                 <h2 className="font-serif text-2xl md:text-3xl text-foreground">

@@ -274,20 +274,39 @@ body {
   .card-title {
     @apply font-serif text-lg sm:text-xl font-light text-foreground tracking-wide leading-snug;
   }
-  .menu-photo-row {
-    @apply relative flex gap-3.5 border-b border-kasshoku/10;
+  /* relative: カード内の sr-only（absolute）を横スクロールの枠内に収め、ページ幅を広げないため */
+  .menu-card {
+    @apply relative flex-none snap-start overflow-hidden rounded-md border border-kasshoku/15 bg-background-soft/50;
   }
-  .menu-thumb {
-    @apply relative flex-none rounded-md overflow-hidden bg-background-soft flex items-center justify-center;
+  .menu-photo-large {
+    @apply relative block w-full h-44 bg-background-soft cursor-zoom-in;
   }
-  .menu-row-name {
-    @apply font-serif text-base leading-snug text-foreground;
+  .menu-photo-small {
+    @apply relative float-left w-20 h-20 mr-3.5 mb-2 rounded-md overflow-hidden bg-background-soft cursor-zoom-in;
   }
-  .menu-row-button {
-    @apply text-left group-hover:text-shibu-aka transition-colors after:absolute after:inset-0 after:content-[''];
+  .menu-card-name {
+    @apply font-serif text-[17px] leading-6 text-foreground;
   }
-  .menu-row-desc {
+  .menu-card-price {
+    @apply flex-none text-[15px] leading-6 text-foreground tabular-nums whitespace-nowrap;
+  }
+  .price-row {
+    @apply flex items-start justify-between gap-2 text-sm leading-6 text-foreground-soft;
+  }
+  .menu-card-desc {
+    @apply mt-1 text-sm leading-normal text-foreground-soft;
+  }
+  .menu-card-more {
+    @apply inline-flex items-center gap-1 min-h-9 pr-3 text-[13px] text-shibu-aka hover:text-shibu-aka-deep transition-colors;
+  }
+  .menu-card-fact {
     @apply mt-1 text-[13px] leading-normal text-foreground-soft;
+  }
+  .menu-card-fact b {
+    @apply font-medium text-foreground;
+  }
+  .menu-rail-arrow {
+    @apply flex-none w-11 h-11 flex items-center justify-center rounded-full border border-kasshoku/25 bg-background text-kasshoku transition-colors hover:border-shibu-aka hover:text-shibu-aka active:bg-background-soft aria-disabled:opacity-30 aria-disabled:pointer-events-none;
   }
   .menu-tag-diet {
     @apply font-medium text-[#48652F];
@@ -295,24 +314,4 @@ body {
   .menu-context {
     @apply flex-none inline-flex items-center gap-1.5 min-h-9 text-[13px] text-foreground-soft hover:text-shibu-aka transition-colors;
   }
-  .menu-sheet {
-    @apply w-full max-w-none max-h-[88dvh] mt-auto overflow-y-auto overscroll-contain rounded-t-xl bg-background text-foreground md:m-auto md:max-w-lg md:rounded-lg;
-  }
-  .menu-sheet::backdrop {
-    background: rgba(31, 26, 20, 0.6);
-  }
-  .menu-sheet[open] {
-    animation: menu-sheet-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .menu-sheet-close {
-    @apply m-3 w-11 h-11 flex-none flex items-center justify-center rounded-full bg-background text-foreground shadow-[0_2px_10px_rgba(31,26,20,0.25)];
-  }
-}
-
-@keyframes menu-sheet-in {
-  from { opacity: 0; transform: translateY(24px); }
-}
-/* 詳細シートを開いている間は背後のページをスクロールさせない */
-html:has(.menu-sheet[open]) {
-  overflow: hidden;
 }

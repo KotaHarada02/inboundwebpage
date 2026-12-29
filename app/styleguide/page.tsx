@@ -5,7 +5,7 @@ import { Button, ButtonLink } from '@/components/ui/Button';
 import { Badge, DietaryBadge } from '@/components/ui/Badge';
 import { Card } from '@/components/ui/Card';
 import { SectionHeader } from '@/components/ui/SectionHeader';
-import { MenuPhotoList } from '@/components/menu/MenuPhotoList';
+import { MenuRail } from '@/components/menu/MenuRail';
 import { PriceBreakdownTable } from '@/components/menu/PriceDisplay';
 import type { MenuItem } from '@/domain/types';
 
@@ -161,12 +161,12 @@ export default function StyleguidePage() {
             </div>
           </section>
 
-          {/* 4. MenuPhotoList */}
+          {/* 4. MenuRail / MenuItemCard */}
           <section className="space-y-6">
             <h2 className="font-serif text-2xl font-light text-foreground border-b border-kasshoku/15 pb-3">
-              4. MenuPhotoList
+              4. MenuRail / MenuItemCard
             </h2>
-            <MenuPhotoList items={[SAMPLE_RAMEN_ITEM, SAMPLE_VEGAN_ITEM]} onSelect={() => {}} />
+            <MenuRail items={[SAMPLE_RAMEN_ITEM, SAMPLE_VEGAN_ITEM]} />
           </section>
         </div>
       </div>
