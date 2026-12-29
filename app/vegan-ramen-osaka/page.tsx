@@ -36,7 +36,6 @@ export default function VeganRamenOsakaPage() {
   const vegiMiso = getMenuItemById('vegi-miso');
   const veganSides = getMenuItemsByIds([
     'local-pickles',
-    'fermented-fries',
     'sunset-fermented-veg',
     'shiro-gohan',
   ]);
