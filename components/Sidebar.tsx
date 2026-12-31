@@ -64,7 +64,7 @@ export default function Sidebar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.2 }}
             onClick={close}
             className="fixed inset-0 bg-kasshoku-deep/60 backdrop-blur-sm z-40 lg:hidden"
             aria-hidden="true"
@@ -74,8 +74,8 @@ export default function Sidebar() {
             initial={{ x: '-100%' }}
             animate={{ x: 0 }}
             exit={{ x: '-100%' }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed top-0 left-0 h-full w-[300px] sm:w-[340px] bg-background z-50 lg:hidden shadow-cinematic"
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed top-0 left-0 h-full w-[300px] sm:w-[340px] bg-background z-50 lg:hidden border-r border-kasshoku/15 shadow-xl"
             aria-label="Mobile navigation"
           >
             <div className="flex flex-col h-full">
@@ -89,20 +89,15 @@ export default function Sidebar() {
               </div>
 
               <nav className="flex-1 overflow-y-auto px-6 py-8" aria-label="Mobile">
-                <ul className="space-y-2">
-                  {navigationItems.map((item, idx) => {
+                <ul className="space-y-1.5">
+                  {navigationItems.map((item) => {
                     const active = isActive(item.href);
                     return (
-                      <motion.li
-                        key={item.href}
-                        initial={{ x: -16, opacity: 0 }}
-                        animate={{ x: 0, opacity: 1 }}
-                        transition={{ delay: 0.1 + idx * 0.05, duration: 0.3 }}
-                      >
+                      <li key={item.href}>
                         <Link
                           href={item.href}
                           onClick={close}
-                          className={`group flex items-baseline justify-between py-3 px-3 rounded-md transition-all ${
+                          className={`group flex items-baseline justify-between py-3 px-3 rounded-sm transition-colors ${
                             active
                               ? 'bg-background-soft text-shibu-aka'
                               : 'text-foreground hover:bg-background-soft hover:text-shibu-aka'
@@ -115,7 +110,7 @@ export default function Sidebar() {
                             {item.ja}
                           </span>
                         </Link>
-                      </motion.li>
+                      </li>
                     );
                   })}
                 </ul>

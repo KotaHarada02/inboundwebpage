@@ -38,11 +38,8 @@ export default function Header() {
     href === '/' ? pathname === '/' : pathname?.startsWith(href);
 
   return (
-    <motion.header
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className={`sticky top-0 z-50 w-full transition-all duration-500 ${
+    <header
+      className={`sticky top-0 z-50 w-full transition-[background-color,box-shadow,border-color] duration-300 ${
         scrolled
           ? 'glass shadow-[0_4px_30px_-12px_rgba(31,26,20,0.18)] border-b border-[color:var(--glass-border)]'
           : 'bg-transparent border-b border-transparent'
@@ -147,6 +144,6 @@ export default function Header() {
           <div className="w-10 lg:hidden" aria-hidden="true" />
         </div>
       </div>
-    </motion.header>
+    </header>
   );
 }

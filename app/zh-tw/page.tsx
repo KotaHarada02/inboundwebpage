@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { DecorativeBackground } from '@/components/ui/DecorativeBackground';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import {
   DishFeature,
@@ -71,9 +70,8 @@ export default function TraditionalChineseGuidePage() {
           { name: '繁體中文指南', path: PATH },
         ]}
       />
-      <DecorativeBackground />
       <LanguageBar current="zh-tw" />
-      <div className="relative z-10">
+      <div>
         <GuideHeader
           eyebrow="Osaka Miso Ramen Guide"
           title="大阪味噌拉麵 みつか坊主"
@@ -89,7 +87,7 @@ export default function TraditionalChineseGuidePage() {
           }
         />
 
-        <div className="max-w-5xl mx-auto px-4 pb-24">
+        <div className="max-w-5xl mx-auto px-4 pb-4">
           <GuideSection
             id="zhtw-signature"
             title="招牌味噌拉麵與純素選擇"
@@ -177,7 +175,7 @@ export default function TraditionalChineseGuidePage() {
                 </p>
               }
             >
-              <ul className="divide-y divide-kasshoku/10 border-y border-kasshoku/10 max-w-3xl mx-auto">
+              <ul className="divide-y divide-kasshoku/12 border-y border-kasshoku/12 max-w-3xl">
                 {drinks.map((item) => (
                   <DishRow key={item.id} item={item} />
                 ))}
@@ -186,7 +184,7 @@ export default function TraditionalChineseGuidePage() {
           )}
 
           <GuideSection id="zhtw-access" title="交通方式與營業資訊">
-            <div className="max-w-3xl mx-auto space-y-4 text-foreground-soft font-light leading-relaxed">
+            <div className="max-w-3xl space-y-4 text-foreground-soft font-light leading-relaxed">
               <p>
                 <strong className="font-medium text-foreground">從伊丹機場（ITM）出發：</strong>
                 搭乘大阪單軌電車 1 站（約 3 分鐘）至「螢池站」，由東口出站步行 1 分鐘即達 Airport

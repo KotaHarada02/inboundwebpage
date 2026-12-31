@@ -35,7 +35,6 @@ function findKeyboardRail(): Element | null {
  * 横に続きがあることを伝えるため、
  * - 次のカードの端を常に見せ、続きがある側をフェードさせる
  * - ボタンの横に「2 / 12」を出す
- * - 初めて画面に入ったとき、一度だけ少し横に揺らす
  */
 export function MenuRail({ items, variant = 'photo', onSelectImage }: MenuRailProps) {
   const railRef = useRef<HTMLDivElement>(null);
@@ -94,43 +93,11 @@ export function MenuRail({ items, variant = 'photo', onSelectImage }: MenuRailPr
     };
   }, [itemKey, update]);
 
-  // 初回表示時に一度だけ横に揺らす（動きを減らす設定の人には行わない）
-  const nudgeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const cancelNudge = useCallback(() => {
-    clearTimeout(nudgeTimer.current);
-    if (scrollerRef.current) scrollerRef.current.style.scrollSnapType = '';
-  }, []);
-  useEffect(() => {
-    const el = scrollerRef.current;
-    if (!el || items.length <= 1) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        io.disconnect();
-        if (el.scrollLeft > 4 || el.scrollWidth <= el.clientWidth) return;
-        el.style.scrollSnapType = 'none';
-        el.scrollTo({ left: 56, behavior: 'smooth' });
-        nudgeTimer.current = setTimeout(() => {
-          el.scrollTo({ left: 0, behavior: 'smooth' });
-          nudgeTimer.current = setTimeout(cancelNudge, 500);
-        }, 550);
-      },
-      { threshold: 0.6 }
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      cancelNudge();
-    };
-  }, [items.length, cancelNudge]);
-
   const move = useCallback(
     (dir: 1 | -1) => {
       const el = scrollerRef.current;
       const step = cardStep();
       if (!el || step === 0) return;
-      cancelNudge();
       // PC では数枚が同時に見えて末尾の位置がカードの境目とずれるので、番号ではなく位置から次の境目を求める
       const from = (pendingLeft.current ?? el.scrollLeft) / step;
       const next = dir > 0 ? Math.floor(from + 0.05) + 1 : Math.ceil(from - 0.05) - 1;
@@ -139,7 +106,7 @@ export function MenuRail({ items, variant = 'photo', onSelectImage }: MenuRailPr
       pendingLeft.current = left;
       el.scrollTo({ left, behavior: 'smooth' });
     },
-    [cardStep, cancelNudge]
+    [cardStep]
   );
 
   useEffect(() => {
@@ -160,7 +127,6 @@ export function MenuRail({ items, variant = 'photo', onSelectImage }: MenuRailPr
   // 指でスワイプし始めたら、ボタンで向かっていた行き先は忘れる
   const onUserScroll = () => {
     pendingLeft.current = null;
-    cancelNudge();
   };
 
   return (

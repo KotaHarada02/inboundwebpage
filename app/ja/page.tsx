@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { DecorativeBackground } from '@/components/ui/DecorativeBackground';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import {
   DishFeature,
@@ -81,9 +80,8 @@ export default function JapaneseGuidePage() {
           { name: '日本語（大阪の味噌ラーメン）', path: PATH },
         ]}
       />
-      <DecorativeBackground />
       <LanguageBar current="ja" />
-      <div className="relative z-10">
+      <div>
         <GuideHeader
           eyebrow="Osaka Miso Ramen"
           title="大阪の味噌ラーメン専門店 みつか坊主"
@@ -98,7 +96,7 @@ export default function JapaneseGuidePage() {
           }
         />
 
-        <div className="max-w-5xl mx-auto px-4 pb-24">
+        <div className="max-w-5xl mx-auto px-4 pb-4">
           <GuideSection
             id="ja-signature"
             title="定番・人気の味噌ラーメン"
@@ -232,7 +230,7 @@ export default function JapaneseGuidePage() {
                 </p>
               }
             >
-              <ul className="divide-y divide-kasshoku/10 border-y border-kasshoku/10 max-w-3xl mx-auto">
+              <ul className="divide-y divide-kasshoku/12 border-y border-kasshoku/12 max-w-3xl">
                 {otherRamen.map((item) => (
                   <DishRow key={item.id} item={item} />
                 ))}
@@ -251,7 +249,7 @@ export default function JapaneseGuidePage() {
                 </p>
               }
             >
-              <ul className="divide-y divide-kasshoku/10 border-y border-kasshoku/10 max-w-3xl mx-auto">
+              <ul className="divide-y divide-kasshoku/12 border-y border-kasshoku/12 max-w-3xl">
                 {drinks.map((item) => (
                   <DishRow key={item.id} item={item} />
                 ))}
@@ -260,7 +258,7 @@ export default function JapaneseGuidePage() {
           )}
 
           <GuideSection id="ja-access" title="アクセス・営業時間（大阪梅田・伊丹空港からすぐ）">
-            <div className="max-w-3xl mx-auto space-y-4 text-foreground-soft font-light leading-relaxed">
+            <div className="max-w-3xl space-y-4 text-foreground-soft font-light leading-relaxed">
               <p>
                 <strong className="font-medium text-foreground">住所：</strong>
                 {siteConfig.contact.addressJa}（蛍池駅東口より徒歩1分）

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { DecorativeBackground } from '@/components/ui/DecorativeBackground';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import {
   DishFeature,
@@ -55,8 +54,7 @@ export default function VeganRamenOsakaPage() {
           { name: 'Vegan Ramen in Osaka', path: PATH },
         ]}
       />
-      <DecorativeBackground />
-      <div className="relative z-10">
+      <div>
         <GuideHeader
           eyebrow="Plant-based guide"
           title="Vegan Ramen in Osaka"
@@ -72,7 +70,7 @@ export default function VeganRamenOsakaPage() {
           }
         />
 
-        <div className="max-w-5xl mx-auto px-4 pb-24">
+        <div className="max-w-5xl mx-auto px-4 pb-4">
           <GuideSection
             id="bowls"
             title="Our Vegan Ramen"
@@ -121,7 +119,7 @@ export default function VeganRamenOsakaPage() {
               title="Vegan Sides & Small Plates"
               intro={<p>Round out your bowl with fermented vegetables and rice.</p>}
             >
-              <ul className="max-w-3xl mx-auto divide-y divide-kasshoku/10 border-y border-kasshoku/10">
+              <ul className="max-w-3xl divide-y divide-kasshoku/12 border-y border-kasshoku/12">
                 {veganSides.map((item) => (
                   <DishRow key={item.id} item={item} />
                 ))}
@@ -145,7 +143,7 @@ export default function VeganRamenOsakaPage() {
                 </p>
               }
             >
-              <ul className="max-w-3xl mx-auto divide-y divide-kasshoku/10 border-y border-kasshoku/10">
+              <ul className="max-w-3xl divide-y divide-kasshoku/12 border-y border-kasshoku/12">
                 {glutenFreeBeers.map((item) => (
                   <DishRow key={item.id} item={item} />
                 ))}
@@ -154,7 +152,7 @@ export default function VeganRamenOsakaPage() {
           )}
 
           <GuideSection id="tips" title="Good to Know">
-            <ul className="max-w-3xl mx-auto space-y-4 text-foreground-soft font-light leading-relaxed list-disc pl-5">
+            <ul className="max-w-3xl space-y-4 text-foreground-soft font-light leading-relaxed list-disc pl-5">
               <li>
                 <strong className="font-medium text-foreground">Timing:</strong> the Vegan
                 Tantanmen is dinner-only (17:30–22:00). For a vegan lunch (11:30–14:30), order the

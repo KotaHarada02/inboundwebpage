@@ -4,7 +4,6 @@ import type { MenuItem, MenuCategory, TimeSlot } from '@/domain/types';
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { SlidersHorizontal } from 'lucide-react';
-import { DecorativeBackground } from '@/components/ui/DecorativeBackground';
 import { ImageLightbox } from '@/components/ui/ImageLightbox';
 import { MenuRail } from '@/components/menu/MenuRail';
 import { MenuFilterBar } from '@/components/menu/MenuFilterBar';
@@ -251,8 +250,6 @@ export default function MenuClient({
           ハイドレーションの不一致を避けるため、取得後の menuItems ではなく initialItems を使う。 */}
       <MenuJsonLd items={initialItems} />
       <div className="min-h-screen bg-background">
-        <DecorativeBackground />
-
         <ImageLightbox
           src={photoItem?.imageUrl ?? null}
           alt={photoItem?.name}
@@ -284,8 +281,8 @@ export default function MenuClient({
           onSelectSection={scrollToSection}
         />
 
-        {/* 背景の線が文字に重ならないよう、本文の下は無地にする */}
-        <div className="relative z-10 max-w-4xl mx-auto px-4 py-6 md:py-10 bg-background">
+        {/* 本文の下は無地にする */}
+        <div className="relative z-10 max-w-4xl mx-auto px-4 pt-6 md:pt-10 pb-4 bg-background">
           <p className="mb-5 text-sm text-foreground-soft">
             If you have an allergy, please tell our staff before ordering. Dishes without an
             allergen list may still contain allergens.
