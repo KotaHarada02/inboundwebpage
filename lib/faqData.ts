@@ -11,32 +11,32 @@ export const VISITOR_FAQS: ReadonlyArray<FaqItem> = [
   {
     question: 'How do I get to Mitsukabose from Osaka Itami Airport (ITM) or Umeda?',
     answer:
-      'From Osaka Itami Airport (ITM), take the Osaka Monorail 1 stop (about 3 minutes) to Hotarugaike Station. Walk 1 minute from the East Exit to the 2nd floor of the Airport Center Building. From Osaka-Umeda Station, take the Hankyu Takarazuka Line Express about 15 minutes to Hotarugaike Station.',
+      'From Itami Airport (ITM), ride the Osaka Monorail 1 stop (3 min) to Hotarugaike Station and walk 1 min from the East Exit to the 2F of the Airport Center Building. From Osaka-Umeda, take the Hankyu Takarazuka Line Express (~15 min) to Hotarugaike.',
   },
   {
     question: 'Do you offer vegan, vegetarian, or gluten-free options?',
     answer:
-      'Yes. Our dinner Vegan Tantanmen uses a 100% plant-based broth of shiitake mushrooms, kombu, soy milk, and Akishika sake kasu. Vegetable Miso Ramen (lunch and dinner) is also vegan-friendly and available with gluten-free noodles upon request. We also pour gluten-free rice-koji craft beers from Orizé Brewing.',
+      'Yes. Dinner Vegan Tantanmen is 100% plant-based, and Vegetable Miso Ramen (lunch & dinner) offers gluten-free noodles on request. We also pour gluten-free rice-koji craft beers from Orizé Brewing.',
   },
   {
-    question: 'Do I need a reservation before visiting?',
+    question: 'Do I need a reservation, and can I bring my suitcase?',
     answer:
-      'No reservation is needed. Mitsukabose operates on a walk-in basis during all service hours, making it easy to stop by before or after a flight at Itami Airport.',
+      'No reservation is needed—we are walk-in only during all service hours. There is space for suitcases and luggage while you eat.',
   },
   {
     question: 'What are your opening hours and closed days?',
     answer:
-      'We are open Wednesday through Saturday from 11:30 to 24:00 (last order 23:30) and Sunday (and holidays) from 11:30 to 22:00 (last order 21:30). We are closed every Monday and Tuesday.',
+      'Wed–Sat 11:30–24:00 (LO 23:30) and Sun & holidays 11:30–22:00 (LO 21:30). Closed every Monday and Tuesday.',
   },
   {
     question: 'What payment methods are accepted?',
     answer:
-      'We accept cash (JPY), major credit cards, Japanese transit IC cards (such as ICOCA, Suica, and PASMO), and QR code payments.',
+      'Cash (JPY), major credit cards, transit IC cards (ICOCA, Suica, PASMO), and QR code payments.',
   },
   {
     question: 'Is there an English menu, and are children welcome?',
     answer:
-      'Yes. Full English menus with detailed ingredient and allergen labels are available both online and in the restaurant. Families are welcome, and we offer mild Kids Ramen bowls for children.',
+      'Yes. Full English menus with ingredient and allergen labels are available online and in-store, and mild Kids Ramen is available for children.',
   },
 ];
 

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { DecorativeBackground } from '@/components/ui/DecorativeBackground';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import {
   DishFeature,
@@ -71,9 +70,8 @@ export default function KoreanGuidePage() {
           { name: '한국어 가이드', path: PATH },
         ]}
       />
-      <DecorativeBackground />
       <LanguageBar current="ko" />
-      <div className="relative z-10">
+      <div>
         <GuideHeader
           eyebrow="Osaka Miso Ramen Guide"
           title="오사카 미소라멘 미츠카보즈"
@@ -90,7 +88,7 @@ export default function KoreanGuidePage() {
           }
         />
 
-        <div className="max-w-5xl mx-auto px-4 pb-24">
+        <div className="max-w-5xl mx-auto px-4 pb-4">
           <GuideSection
             id="ko-signature"
             title="시그니처 미소라멘 & 비건 메뉴"
@@ -185,7 +183,7 @@ export default function KoreanGuidePage() {
                 </p>
               }
             >
-              <ul className="divide-y divide-kasshoku/10 border-y border-kasshoku/10 max-w-3xl mx-auto">
+              <ul className="divide-y divide-kasshoku/12 border-y border-kasshoku/12 max-w-3xl">
                 {drinks.map((item) => (
                   <DishRow key={item.id} item={item} />
                 ))}
@@ -194,7 +192,7 @@ export default function KoreanGuidePage() {
           )}
 
           <GuideSection id="ko-access" title="오시는 길 & 영업시간">
-            <div className="max-w-3xl mx-auto space-y-4 text-foreground-soft font-light leading-relaxed">
+            <div className="max-w-3xl space-y-4 text-foreground-soft font-light leading-relaxed">
               <p>
                 <strong className="font-medium text-foreground">이타미 공항(ITM)에서:</strong>{' '}
                 오사카 모노레일 1정거장(약 3분) → 호타루가이케역 하차 → 동쪽 출구에서 도보 1분,

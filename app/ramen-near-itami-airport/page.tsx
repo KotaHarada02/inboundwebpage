@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { DecorativeBackground } from '@/components/ui/DecorativeBackground';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import {
   DishFeature,
@@ -57,8 +56,7 @@ export default function RamenNearItamiAirportPage() {
           { name: 'Ramen near Itami Airport', path: PATH },
         ]}
       />
-      <DecorativeBackground />
-      <div className="relative z-10">
+      <div>
         <GuideHeader
           eyebrow="Airport guide"
           title="Ramen near Osaka Itami Airport"
@@ -74,18 +72,18 @@ export default function RamenNearItamiAirportPage() {
           }
         />
 
-        <div className="max-w-5xl mx-auto px-4 pb-24">
+        <div className="max-w-5xl mx-auto px-4 pb-4">
           <GuideSection id="route" title="From the Airport in 3 Steps">
             <div className="grid grid-cols-1 md:grid-cols-[1fr_minmax(0,320px)] gap-10 items-start">
-              <ol className="space-y-6">
+              <ol className="space-y-4">
                 {STEPS.map((step, i) => (
                   <li
                     key={step.title}
-                    className="flex gap-4 bg-background-soft/60 backdrop-blur-sm rounded-md border border-kasshoku/10 p-5"
+                    className="flex gap-4 bg-background-soft/45 rounded-sm border border-kasshoku/12 p-5"
                   >
                     <span
                       aria-hidden="true"
-                      className="flex-none w-9 h-9 rounded-full bg-shibu-aka text-washi font-serif text-lg flex items-center justify-center"
+                      className="flex-none w-8 h-8 rounded-full bg-shibu-aka text-washi font-serif text-base flex items-center justify-center tabular-nums"
                     >
                       {i + 1}
                     </span>
@@ -97,13 +95,13 @@ export default function RamenNearItamiAirportPage() {
                 ))}
               </ol>
               <figure>
-                <div className="relative w-full aspect-[647/1200] max-h-[560px] rounded-md overflow-hidden shadow-cinematic border border-kasshoku/10">
+                <div className="relative w-full max-w-[320px] mx-auto md:mx-0 aspect-[647/1200] rounded-sm overflow-hidden border border-kasshoku/12 bg-background-soft">
                   <Image
                     src="/images/access/store-front.jpg"
                     alt="Staircase entrance to Mitsukabose on the 2nd floor of the Airport Center Building, Hotarugaike"
                     fill
                     className="object-cover object-bottom"
-                    sizes="(max-width: 768px) 100vw, 320px"
+                    sizes="(max-width: 768px) 320px, 320px"
                   />
                 </div>
                 <figcaption className="text-xs text-muted mt-2 text-center">
@@ -114,7 +112,7 @@ export default function RamenNearItamiAirportPage() {
           </GuideSection>
 
           <GuideSection id="timing" title="Fitting Ramen Around Your Flight">
-            <ul className="max-w-3xl mx-auto space-y-4 text-foreground-soft font-light leading-relaxed list-disc pl-5">
+            <ul className="max-w-3xl space-y-4 text-foreground-soft font-light leading-relaxed list-disc pl-5">
               <li>
                 <strong className="font-medium text-foreground">Hours:</strong> Wednesday to
                 Saturday 11:30–24:00 (last order 23:30); Sunday and holidays 11:30–22:00 (last order

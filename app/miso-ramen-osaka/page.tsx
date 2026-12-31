@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { DecorativeBackground } from '@/components/ui/DecorativeBackground';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import {
   DishFeature,
@@ -68,9 +67,8 @@ export default function MisoRamenOsakaPage() {
           { name: 'Miso Ramen in Osaka', path: PATH },
         ]}
       />
-      <DecorativeBackground />
       <LanguageBar current="en" />
-      <div className="relative z-10">
+      <div>
         <GuideHeader
           eyebrow="Osaka ramen guide"
           title="Miso Ramen in Osaka"
@@ -87,7 +85,7 @@ export default function MisoRamenOsakaPage() {
           }
         />
 
-        <div className="max-w-5xl mx-auto px-4 pb-24">
+        <div className="max-w-5xl mx-auto px-4 pb-4">
           <GuideSection
             id="signature-bowls"
             title="Signature Miso Ramen Bowls"
@@ -147,7 +145,7 @@ export default function MisoRamenOsakaPage() {
                 </p>
               }
             >
-              <ul className="divide-y divide-kasshoku/10 border-y border-kasshoku/10 max-w-3xl mx-auto">
+              <ul className="divide-y divide-kasshoku/12 border-y border-kasshoku/12 max-w-3xl">
                 {moreBowls.map((item) => (
                   <DishRow key={item.id} item={item} />
                 ))}
@@ -167,7 +165,7 @@ export default function MisoRamenOsakaPage() {
                 </p>
               }
             >
-              <ul className="divide-y divide-kasshoku/10 border-y border-kasshoku/10 max-w-3xl mx-auto">
+              <ul className="divide-y divide-kasshoku/12 border-y border-kasshoku/12 max-w-3xl">
                 {pairings.map((item) => (
                   <DishRow key={item.id} item={item} />
                 ))}
@@ -176,7 +174,7 @@ export default function MisoRamenOsakaPage() {
           )}
 
           <GuideSection id="getting-here" title="Easy Access from Umeda & Itami Airport">
-            <div className="max-w-3xl mx-auto space-y-4 text-foreground-soft font-light leading-relaxed">
+            <div className="max-w-3xl space-y-4 text-foreground-soft font-light leading-relaxed">
               <p>
                 <strong className="font-medium text-foreground">From Osaka-Umeda:</strong> Take the
                 Hankyu Takarazuka Line Express (~15 minutes) to Hotarugaike Station, then walk 1

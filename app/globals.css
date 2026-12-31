@@ -269,7 +269,7 @@ body {
     @apply bg-background-soft/60 backdrop-blur-sm border border-kasshoku/10 rounded-md overflow-hidden relative;
   }
   .card-hover-lift {
-    @apply transition-all duration-400 hover:-translate-y-1 shadow-[0_4px_24px_-8px_rgba(91,58,41,0.12)] hover:shadow-[0_12px_40px_-12px_rgba(91,58,41,0.22)];
+    @apply transition-[border-color,box-shadow] duration-300 hover:border-kasshoku/25 shadow-[0_4px_20px_-10px_rgba(91,58,41,0.12)] hover:shadow-[0_10px_28px_-12px_rgba(91,58,41,0.2)];
   }
   .card-title {
     @apply font-serif text-lg sm:text-xl font-light text-foreground tracking-wide leading-snug;

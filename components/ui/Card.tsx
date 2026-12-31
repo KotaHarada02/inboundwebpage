@@ -30,7 +30,7 @@ function CardRoot({
       className={`${CARD_VARIANTS[variant]} ${
         hoverLift
           ? 'card-hover-lift'
-          : 'shadow-[0_30px_60px_-20px_rgba(31,26,20,0.35)]'
+          : 'shadow-[0_4px_20px_-10px_rgba(91,58,41,0.12)]'
       } ${className}`}
       style={style}
       {...props}
